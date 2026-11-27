@@ -1,0 +1,894 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>paddletap — everything after the last point</title>
+<meta name="description" content="Paddle Tap is the pickleball toolkit for what happens after the game: Dink Daily journaling, Scramble tournaments, PBAR ratings, and white-label Scramble for private clubs.">
+<meta name="theme-color" content="#0a0f1f">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="paddletap — tap paddles, then tap in">
+<meta property="og:description" content="Journal your games. Run a scramble. Earn a rating that never punishes a win. Bring it all to your club.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://paddletap.cc/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%23d9ff43'/%3E%3Ccircle cx='22' cy='24' r='4' fill='%230a0f1f'/%3E%3Ccircle cx='38' cy='20' r='4' fill='%230a0f1f'/%3E%3Ccircle cx='44' cy='36' r='4' fill='%230a0f1f'/%3E%3Ccircle cx='28' cy='42' r='4' fill='%230a0f1f'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js')</script>
+
+<!--
+  =====================================================================
+  CALL-TO-ACTION IDEA BANK  (swap any of these into the buttons below)
+  =====================================================================
+  HERO
+    - Tap paddles. Then tap in.                (current headline)
+    - The game ends. The dink doesn't.
+    - Log it. Run it. Rate it. Repeat.
+  DINK DAILY
+    - Log tonight's games            (current)
+    - Remember the good dinks        (current headline)
+    - Your next lesson is your last 10 games
+    - Start your dink diary
+  SCRAMBLE
+    - Start a scramble               (current)
+    - Show up. Get shuffled. Get paid. (current headline)
+    - Shuffle the courts
+    - Run the ladder from your phone
+    - Pot's open. Who's in?
+  PBAR
+    - Find your PBAR                 (current)
+    - Challenge a friend             (current, uses native share sheet)
+    - Win a close one. Keep the points.
+    - Play up. Lose nothing.
+  CLUBS
+    - Book a club demo               (current)
+    - Claim your club's name         (current)
+    - Put your logo on the court
+    - Your club. Your colors. Our engine.
+  FINAL
+    - Paddles up. You're serving.    (current headline)
+    - Three taps and you're on court.
+    - Next game's on you.
+  =====================================================================
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --ink:#0a0f1f; --ink2:#121a33; --paper:#f4f7ff; --mute:#a3afd0;
+  --ball:#d9ff43; --coral:#ff6b5b; --teal:#5eead4;
+  --glass:rgba(10,15,34,.66); --line:rgba(255,255,255,.14);
+  --display:'Bricolage Grotesque','Instrument Sans',system-ui,sans-serif;
+  --body:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;color:var(--paper);font-family:var(--body);line-height:1.5;
+  background:radial-gradient(120% 90% at 70% 0%,#17224a 0%,var(--ink) 60%) fixed;
+  -webkit-font-smoothing:antialiased;
+}
+#stage{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+a{color:inherit}
+
+/* ---------- header ---------- */
+.top{
+  position:fixed;z-index:20;top:0;left:0;right:0;
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  padding:calc(12px + env(safe-area-inset-top)) clamp(14px,3vw,36px) 12px;
+  pointer-events:none;
+}
+.top>*{pointer-events:auto}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;font:800 1.25rem/1 var(--display);letter-spacing:-.02em;margin-right:auto}
+.logo svg{width:28px;height:28px;flex:none}
+.logo b{color:var(--ball);font-weight:800}
+.logo i{font-style:normal;color:var(--mute);font-weight:600}
+.links{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.links a{padding:.5em .95em;border-radius:999px;text-decoration:none;font-weight:600;font-size:.9rem;color:var(--mute);transition:.2s}
+.links a:hover{color:var(--paper)}
+.links a[aria-current="true"]{background:var(--paper);color:var(--ink)}
+@media (max-width:900px){
+  .top{gap:8px}
+  .links{order:3;width:100%;overflow-x:auto;scrollbar-width:none}
+  .links::-webkit-scrollbar{display:none}
+  .links a{white-space:nowrap;font-size:.82rem;padding:.45em .8em}
+}
+
+/* ---------- side rail ---------- */
+.rail{position:fixed;z-index:20;right:clamp(10px,2vw,26px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px}
+.rail a{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--mute);background:transparent;transition:.25s;position:relative;display:block}
+.rail a[aria-current="true"]{background:var(--ball);border-color:var(--ball);transform:scale(1.35);box-shadow:0 0 14px var(--ball)}
+.rail a span{position:absolute;right:22px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:.78rem;font-weight:600;opacity:0;pointer-events:none;background:var(--glass);padding:.25em .7em;border-radius:99px;transition:.2s}
+.rail a:hover span{opacity:1}
+@media (max-width:900px){.rail{display:none}}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.55em;
+  padding:.85em 1.3em;border-radius:999px;font:700 .98rem/1 var(--body);
+  text-decoration:none;border:1.5px solid transparent;cursor:pointer;
+  transition:transform .18s, box-shadow .18s, background .18s;
+}
+.btn .ar{transition:transform .18s}
+.btn:hover .ar{transform:translateX(4px)}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--ball);color:var(--ink);box-shadow:0 8px 30px -8px rgba(217,255,67,.55)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 14px 34px -8px rgba(217,255,67,.75)}
+.btn.ghost{border-color:var(--line);background:rgba(255,255,255,.05);color:var(--paper)}
+.btn.ghost:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
+.btn.sm{padding:.65em 1.05em;font-size:.88rem}
+.btn:focus-visible,.links a:focus-visible,.sw:focus-visible,input:focus-visible,.rail a:focus-visible{outline:2px solid var(--ball);outline-offset:3px}
+
+/* ---------- stops (sections) ---------- */
+.stop{
+  position:relative;z-index:2;min-height:100svh;scroll-snap-align:start;
+  display:flex;align-items:center;
+  padding:104px clamp(18px,5vw,72px) 56px;
+  pointer-events:none;
+}
+.panel{
+  pointer-events:auto;width:100%;max-width:490px;
+  background:var(--glass);border:1px solid var(--line);border-radius:26px;
+  padding:clamp(20px,2.6vw,30px);
+  backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);
+  box-shadow:0 30px 80px -30px rgba(0,0,0,.7);
+}
+.js .panel{opacity:0;transform:translateY(22px);transition:opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1)}
+.js .stop.on .panel{opacity:1;transform:none}
+.eyebrow{margin:0 0 12px;font:700 .72rem/1 var(--body);letter-spacing:.17em;text-transform:uppercase;color:var(--ball)}
+.eyebrow span{color:var(--mute);margin-right:.7em}
+h1,h2{font-family:var(--display);font-weight:800;letter-spacing:-.035em;line-height:.98;margin:0 0 14px}
+h1{font-size:clamp(2.7rem,7.2vw,4.9rem)}
+h2{font-size:clamp(2.1rem,5vw,3.3rem)}
+h1 em,h2 em{font-style:normal;color:var(--ball)}
+.panel p{margin:0 0 14px;color:#d3dbf3;font-size:1.03rem}
+.panel p strong{color:var(--paper)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:4px 0 18px;padding:0;list-style:none}
+.chips li{font-size:.78rem;font-weight:600;padding:.4em .8em;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#dfe6fb}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.hint{margin-top:16px!important;font-size:.82rem!important;color:var(--mute)!important;display:flex;align-items:center;gap:8px}
+.hint:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ball);box-shadow:0 0 0 0 rgba(217,255,67,.7);animation:ping 1.8s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 12px rgba(217,255,67,0)}100%{box-shadow:0 0 0 0 rgba(217,255,67,0)}}
+
+/* clubs controls */
+.field{display:block;margin:0 0 12px}
+.field>span{display:block;font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.field input{
+  width:100%;font:600 1rem var(--body);color:var(--paper);background:rgba(255,255,255,.07);
+  border:1.5px solid var(--line);border-radius:14px;padding:.8em 1em;
+}
+.field input::placeholder{color:#7d89ad}
+.swatches{display:flex;gap:10px;margin:0 0 12px}
+.sw{width:42px;height:42px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0;
+  background:linear-gradient(135deg,var(--a) 0 50%,var(--b) 50% 100%);transition:.18s}
+.sw:hover{transform:scale(1.08)}
+.sw[aria-pressed="true"]{border-color:var(--paper);box-shadow:0 0 0 3px var(--ink),0 0 0 5px var(--paper)}
+.url{font:600 .9rem ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--teal)!important;margin:0 0 12px!important}
+.url em{font-style:normal;color:var(--paper)}
+
+/* final */
+.stop.final{justify-content:center}
+.panel.wide{max-width:780px;text-align:center}
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 20px;text-align:left}
+.door{display:block;text-decoration:none;padding:16px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.05);transition:.2s}
+.door:hover{background:rgba(217,255,67,.12);border-color:var(--ball);transform:translateY(-3px)}
+.door b{display:block;font:800 1.15rem var(--display);letter-spacing:-.02em;margin-bottom:2px}
+.door small{display:block;color:var(--mute);font-size:.85rem;line-height:1.35}
+.door .go{display:block;margin-top:10px;font-weight:700;font-size:.85rem;color:var(--ball)}
+.foot{margin:0!important;font-size:.8rem!important;color:var(--mute)!important}
+.foot a{text-decoration:none;border-bottom:1px solid var(--line)}
+
+/* mobile: panel docks at bottom, scene floats above */
+@media (max-width:760px){
+  .stop{align-items:flex-end;padding:120px 12px 14px}
+  .panel{max-width:none;border-radius:22px;padding:18px 18px 16px}
+  h1{font-size:clamp(2.2rem,11vw,3rem)}
+  h2{font-size:clamp(1.8rem,8.4vw,2.4rem)}
+  .panel p{font-size:.95rem;margin-bottom:10px}
+  .chips{margin:2px 0 14px}
+  .btn{padding:.8em 1.1em;font-size:.93rem}
+  .doors{grid-template-columns:1fr;gap:8px;margin:12px 0 14px}
+  .door{padding:12px 14px}
+  .door .go{display:none}
+  .stop.final .panel.wide{text-align:left}
+}
+
+/* misc */
+#toast{position:fixed;z-index:40;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;
+  background:var(--paper);color:var(--ink);font-weight:600;font-size:.9rem;padding:.8em 1.2em;border-radius:99px;max-width:min(92vw,420px);text-align:center;
+  transition:.35s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#dinks{position:fixed;z-index:15;right:16px;bottom:16px;font:700 .78rem var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);background:var(--ball);padding:.5em .9em;border-radius:99px;opacity:0;transition:.3s;pointer-events:none}
+#dinks.show{opacity:1}
+@media (max-width:760px){#dinks{top:auto;right:12px;bottom:auto;top:calc(112px + env(safe-area-inset-top))}}
+.no-webgl #stage{display:none}
+</style>
+</head>
+<body>
+
+<canvas id="stage" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="logo" href="#home" data-i="0" aria-label="paddletap home">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#d9ff43"/><g fill="#0a0f1f"><circle cx="22" cy="24" r="4"/><circle cx="38" cy="20" r="4"/><circle cx="44" cy="36" r="4"/><circle cx="28" cy="42" r="4"/><circle cx="16" cy="38" r="3"/></g></svg>
+    <span>paddle<b>tap</b><i>.cc</i></span>
+  </a>
+  <nav class="links" aria-label="Sections">
+    <a href="#dink" data-i="1">Dink Daily</a>
+    <a href="#scramble" data-i="2">Scramble</a>
+    <a href="#pbar" data-i="3">PBAR</a>
+    <a href="#clubs" data-i="4">For clubs</a>
+  </nav>
+  <a class="btn primary sm" href="#join" data-i="5">Get on court</a>
+</header>
+
+<nav class="rail" aria-label="Page stops">
+  <a href="#home" data-i="0" aria-label="Home"><span>Home</span></a>
+  <a href="#dink" data-i="1" aria-label="Dink Daily"><span>Dink Daily</span></a>
+  <a href="#scramble" data-i="2" aria-label="Scramble"><span>Scramble</span></a>
+  <a href="#pbar" data-i="3" aria-label="PBAR"><span>PBAR</span></a>
+  <a href="#clubs" data-i="4" aria-label="For clubs"><span>For clubs</span></a>
+  <a href="#join" data-i="5" aria-label="Get started"><span>Get started</span></a>
+</nav>
+
+<main>
+
+  <!-- 0 · HOME -->
+  <section class="stop" id="home">
+    <div class="panel">
+      <p class="eyebrow">Pickleball, after the last point</p>
+      <h1>Tap paddles.<br>Then <em>tap in.</em></h1>
+      <p>The game is the fun part. Paddle Tap is everything around it: the <strong>journal</strong>, the <strong>tournament</strong>, the <strong>rating</strong>, and the <strong>club</strong>.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://dinkdaily.paddletap.cc">Log tonight's games <span class="ar">→</span></a>
+        <a class="btn ghost" href="https://scramble.paddletap.cc">Run a scramble</a>
+      </div>
+      <p class="hint">Scroll, swipe, or tap the glowing things.</p>
+    </div>
+  </section>
+
+  <!-- 1 · DINK DAILY -->
+  <section class="stop" id="dink">
+    <div class="panel">
+      <p class="eyebrow"><span>01</span>Dink Daily</p>
+      <h2>Remember the <em>good dinks.</em></h2>
+      <p>A pocket journal for every game and every session. Log the score and who you played with, then jot what clicked and what didn't. Your record with each partner builds itself.</p>
+      <ul class="chips"><li>Game log</li><li>Session log</li><li>Partner records</li><li>Free for players</li></ul>
+      <div class="cta">
+        <a class="btn primary" href="https://dinkdaily.paddletap.cc">Start your dink diary <span class="ar">→</span></a>
+        <button class="btn ghost" type="button" id="a2hs">Add to home screen</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · SCRAMBLE -->
+  <section class="stop" id="scramble">
+    <div class="panel">
+      <p class="eyebrow"><span>02</span>Scramble</p>
+      <h2>Show up. Get shuffled. <em>Get paid.</em></h2>
+      <p>Run a moneyball scramble from your phone. Fresh partners every round, no repeats, and the players enter their own scores. Payouts are worked out the second the last game ends.</p>
+      <ul class="chips"><li>4–15 players</li><li>No repeat partners</li><li>Auto payouts</li><li>Join by invite link</li></ul>
+      <div class="cta">
+        <a class="btn primary" href="https://scramble.paddletap.cc">Shuffle the courts <span class="ar">→</span></a>
+        <a class="btn ghost" href="https://scramble.paddletap.cc">Join an event</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · PBAR -->
+  <section class="stop" id="pbar">
+    <div class="panel">
+      <p class="eyebrow"><span>03</span>PBAR · Pickleball Athlete Rating</p>
+      <h2>A rating that never <em>punishes a win.</em></h2>
+      <p>A win never lowers your PBAR and a loss never raises it, so a narrow win over a better team costs you nothing. Play up, enter the tournament, take the risk. Your rating is free, and every Scramble feeds it.</p>
+      <ul class="chips"><li>Win never lowers</li><li>Loss never raises</li><li>Recent play counts more</li><li>Free for everyone</li></ul>
+      <div class="cta">
+        <a class="btn primary" href="https://scramble.paddletap.cc">Find your PBAR <span class="ar">→</span></a>
+        <button class="btn ghost" type="button" id="challenge">Challenge a friend</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · CLUBS -->
+  <section class="stop" id="clubs">
+    <div class="panel">
+      <p class="eyebrow"><span>04</span>For private clubs</p>
+      <h2>Your club's name <em>on the court.</em></h2>
+      <p>Scramble can be <strong>white-labeled</strong>: your name, your colors, your members, your events. Same engine, same PBAR ratings, dressed like it's yours. Try it. The 3D court is listening.</p>
+      <label class="field"><span>Try your club's name</span>
+        <input id="clubName" type="text" maxlength="26" placeholder="Lakeside Pickleball Club" autocomplete="off" enterkeyhint="done">
+      </label>
+      <div class="swatches" id="swatches" role="group" aria-label="Club colors"></div>
+      <p class="url" id="clubUrl">yourclub<em>.paddletap.cc</em></p>
+      <div class="cta">
+        <a class="btn primary" id="demoBtn" href="mailto:hello@paddletap.cc?subject=Club%20demo">Book a club demo <span class="ar">→</span></a>
+        <a class="btn ghost" id="claimBtn" href="mailto:hello@paddletap.cc?subject=Claim%20our%20club%20name">Claim your club's name</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · FINAL CTA -->
+  <section class="stop final" id="join">
+    <div class="panel wide">
+      <p class="eyebrow">Your serve</p>
+      <h2>Paddles up. <em>You're serving.</em></h2>
+      <p>Pick a door. Three taps and you're on the court.</p>
+      <div class="doors">
+        <a class="door" href="https://dinkdaily.paddletap.cc"><b>Dink Daily</b><small>Journal tonight's games and sessions.</small><span class="go">Open journal →</span></a>
+        <a class="door" href="https://scramble.paddletap.cc"><b>Scramble</b><small>Run an event, or join one. Get your PBAR.</small><span class="go">Start shuffling →</span></a>
+        <a class="door" id="doorClub" href="mailto:hello@paddletap.cc?subject=Club%20demo"><b>Club demo</b><small>See Scramble wearing your club's colors.</small><span class="go">Book a demo →</span></a>
+      </div>
+      <p class="foot">© 2026 paddletap.cc &nbsp;·&nbsp; Made for the people who stay to tap paddles.</p>
+    </div>
+  </section>
+
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="dinks" aria-live="polite"></div>
+
+<!-- ============ UI LOGIC (classic script, runs even if WebGL fails) ============ -->
+<script>
+(() => {
+  const $  = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  // >>> EDIT ME <<<
+  const CONFIG = {
+    contactEmail: 'hello@paddletap.cc',
+    dinkUrl: 'https://dinkdaily.paddletap.cc',
+    scrambleUrl: 'https://scramble.paddletap.cc'
+  };
+
+  const THEMES = {
+    classic:   { play:'#1f56b8', kitchen:'#17458f', outer:'#14503c', accent:'#d9ff43' },
+    evergreen: { play:'#1b6b4b', kitchen:'#145a3d', outer:'#0f3a2a', accent:'#e9d58a' },
+    clay:      { play:'#b4532f', kitchen:'#9c4426', outer:'#6e2f1a', accent:'#ffffff' },
+    midnight:  { play:'#3a43a8', kitchen:'#2d3590', outer:'#171a4a', accent:'#ff6fb1' },
+    citrus:    { play:'#0f8aa0', kitchen:'#0c7487', outer:'#085060', accent:'#ffd23f' }
+  };
+  const state = { name: '', theme: 'evergreen' };
+
+  // ---- scroll → "t" (fractional stop index) ----
+  const stops = $$('.stop');
+  let tops = [];
+  const measure = () => { tops = stops.map(s => s.offsetTop); };
+  function getT() {
+    const n = tops.length, y = window.scrollY;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    if (!n) return 0;
+    if (y >= max - 2) return n - 1;
+    for (let i = 0; i < n - 1; i++) {
+      if (y < tops[i + 1]) return i + Math.max(0, (y - tops[i]) / (tops[i + 1] - tops[i]));
+    }
+    return n - 1;
+  }
+
+  const navLinks = $$('[data-i]');
+  let activeI = -1;
+  function onScroll() {
+    const t = getT(), idx = Math.round(t);
+    if (idx !== activeI) {
+      activeI = idx;
+      navLinks.forEach(a => a.getAttribute('aria-current') !== null && a.removeAttribute('aria-current'));
+      $$('.links a, .rail a').forEach(a => { if (+a.dataset.i === idx) a.setAttribute('aria-current', 'true'); });
+    }
+    stops.forEach((s, i) => s.classList.toggle('on', Math.abs(t - i) < 0.6));
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', () => { measure(); onScroll(); });
+  addEventListener('load', () => { measure(); onScroll(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { measure(); onScroll(); });
+  measure(); onScroll();
+
+  // keyboard: ← → hop between stops
+  addEventListener('keydown', e => {
+    if (/input|textarea/i.test(e.target.tagName)) return;
+    const i = Math.round(getT());
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      const j = Math.max(0, Math.min(stops.length - 1, i + (e.key === 'ArrowRight' ? 1 : -1)));
+      stops[j].scrollIntoView({ behavior: 'smooth' });
+      e.preventDefault();
+    }
+  });
+
+  // ---- toast ----
+  const toastEl = $('#toast'); let toastTimer;
+  function toast(msg, ms = 3200) {
+    toastEl.textContent = msg; toastEl.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.classList.remove('show'), ms);
+  }
+
+  // ---- clubs: name + theme, wired to the 3D scene ----
+  const nameInput = $('#clubName'), sw = $('#swatches');
+  const clubName = () => state.name.trim() || 'Your Club';
+  const slug = () => (state.name.trim().toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 20)) || 'yourclub';
+  function mailto(kind) {
+    const nm = state.name.trim() || 'our club';
+    const subject = kind === 'claim' ? `Claim our club name: ${nm}` : `Club demo: ${nm}`;
+    const body = kind === 'claim'
+      ? `Hi! We'd like to claim "${nm}" on Paddle Tap.\n\nContact name:\nApprox. members:\n`
+      : `Hi! We'd like to see Scramble white-labeled for ${nm}.\n\nContact name:\nApprox. members:\nHow often you run events:\n`;
+    return `mailto:${CONFIG.contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }
+  function syncClub() {
+    $('#clubUrl').innerHTML = `${slug()}<em>.paddletap.cc</em>`;
+    $('#demoBtn').href = mailto('demo');
+    $('#doorClub').href = mailto('demo');
+    $('#claimBtn').href = mailto('claim');
+    $$('.sw', sw).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.theme === state.theme)));
+    document.dispatchEvent(new CustomEvent('pt-club'));
+  }
+  ['evergreen', 'clay', 'midnight', 'citrus'].forEach(k => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'sw'; b.dataset.theme = k; b.setAttribute('aria-label', k + ' colors');
+    b.style.setProperty('--a', THEMES[k].play); b.style.setProperty('--b', THEMES[k].accent);
+    b.addEventListener('click', () => { state.theme = k; syncClub(); });
+    sw.appendChild(b);
+  });
+  nameInput.addEventListener('input', () => { state.name = nameInput.value; syncClub(); });
+  syncClub();
+
+  // ---- buttons ----
+  $('#a2hs').addEventListener('click', () => toast('On iPhone: open Dink Daily in Safari → Share → Add to Home Screen.', 5200));
+  $('#challenge').addEventListener('click', async () => {
+    const data = { title: 'paddletap', text: "Think you can out-rate me? Come get your PBAR.", url: CONFIG.scrambleUrl };
+    try {
+      if (navigator.share) await navigator.share(data);
+      else { await navigator.clipboard.writeText(`${data.text} ${data.url}`); toast('Challenge copied. Paste it to a friend.'); }
+    } catch (_) { /* user cancelled */ }
+  });
+
+  window.PT = { THEMES, state, getT, toast, clubName, mailto, CONFIG, measure };
+})();
+</script>
+
+<!-- ============ 3D (three.js) ============ -->
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+<script type="module">
+import * as THREE from 'three';
+
+const PT = window.PT;
+const canvas = document.getElementById('stage');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+} catch (e) {
+  document.documentElement.classList.add('no-webgl');
+  throw e;
+}
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0a0f1f);
+scene.fog = new THREE.Fog(0x0a0f1f, 20, 52);
+const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 120);
+
+/* ---------------- helpers ---------------- */
+const cv = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+const tex = c => { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
+const FONT = '"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif';
+function rr(g, x, y, w, h, r) {
+  g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
+  g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+}
+const redraws = [];
+function drawn(w, h, draw) {           // canvas texture with a redraw hook (fonts, theme)
+  const c = cv(w, h), g = c.getContext('2d'), t = tex(c);
+  const run = (...a) => { g.clearRect(0, 0, w, h); draw(g, w, h, ...a); t.needsUpdate = true; };
+  run(); redraws.push(run); return { tex: t, redraw: run };
+}
+function makeLabel(cw, ch, worldW, draw) {
+  const d = drawn(cw, ch, draw);
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: d.tex, transparent: true, depthWrite: false }));
+  s.scale.set(worldW, worldW * ch / cw, 1); s.renderOrder = 10;
+  return { sprite: s, redraw: d.redraw };
+}
+const col = h => new THREE.Color(h);
+
+/* ---------------- lights ---------------- */
+scene.add(new THREE.HemisphereLight(0xb8c8ff, 0x0a0f1f, 1.0));
+const sun = new THREE.DirectionalLight(0xffffff, 1.9); sun.position.set(6, 12, 8); scene.add(sun);
+const rim = new THREE.PointLight(0xd9ff43, 40, 0, 2); rim.position.set(0, 3.2, 0); scene.add(rim);
+
+/* ---------------- ground ---------------- */
+const ground = new THREE.Mesh(new THREE.CircleGeometry(70, 64), new THREE.MeshStandardMaterial({ color: 0x0b1226, roughness: 1 }));
+ground.rotation.x = -Math.PI / 2; ground.position.y = -0.02; scene.add(ground);
+const grid = new THREE.GridHelper(120, 60, 0x24366e, 0x131d40);
+grid.position.y = -0.01; grid.material.transparent = true; grid.material.opacity = 0.45; scene.add(grid);
+
+/* ---------------- court ---------------- */
+const T = PT.THEMES;
+const cur = { play: col(T.classic.play), kitchen: col(T.classic.kitchen), outer: col(T.classic.outer), accent: col(T.classic.accent) };
+const mat = {
+  outer: new THREE.MeshStandardMaterial({ color: cur.outer, roughness: .95 }),
+  play: new THREE.MeshStandardMaterial({ color: cur.play, roughness: .85 }),
+  kitchen: new THREE.MeshStandardMaterial({ color: cur.kitchen, roughness: .85 })
+};
+const court = new THREE.Group(); scene.add(court);
+function flat(w, h, m, y, x = 0, z = 0) {
+  const p = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m);
+  p.rotation.x = -Math.PI / 2; p.position.set(x, y, z); court.add(p); return p;
+}
+flat(8, 14, mat.outer, 0);
+flat(5, 11, mat.play, 0.003);
+flat(5, 1.75, mat.kitchen, 0.005, 0, 0.875);
+flat(5, 1.75, mat.kitchen, 0.005, 0, -0.875);
+const lineM = new THREE.MeshBasicMaterial({ color: 0xf4f7ff, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+const L = .05;
+flat(5.05, L, lineM, .008, 0, 5.5);  flat(5.05, L, lineM, .008, 0, -5.5);
+flat(L, 11, lineM, .008, 2.5, 0);    flat(L, 11, lineM, .008, -2.5, 0);
+flat(5, L, lineM, .008, 0, 1.75);    flat(5, L, lineM, .008, 0, -1.75);
+flat(L, 3.75, lineM, .008, 0, 3.625); flat(L, 3.75, lineM, .008, 0, -3.625);
+
+// net + posts
+const netTex = (() => {
+  const c = cv(256, 32), g = c.getContext('2d'); g.strokeStyle = 'rgba(255,255,255,.7)'; g.lineWidth = 1.5;
+  for (let x = 0; x <= 256; x += 8) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 32); g.stroke(); }
+  for (let y = 0; y <= 32; y += 8) { g.beginPath(); g.moveTo(0, y); g.lineTo(256, y); g.stroke(); }
+  const t = tex(c); return t;
+})();
+const net = new THREE.Mesh(new THREE.PlaneGeometry(5.2, .68), new THREE.MeshBasicMaterial({ map: netTex, transparent: true, opacity: .9, side: THREE.DoubleSide, depthWrite: false }));
+net.position.set(0, .38, 0); court.add(net);
+const tape = new THREE.Mesh(new THREE.BoxGeometry(5.2, .06, .025), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .6 }));
+tape.position.set(0, .72, 0); court.add(tape);
+[-2.62, 2.62].forEach(x => {
+  const p = new THREE.Mesh(new THREE.CylinderGeometry(.035, .035, .8, 12), new THREE.MeshStandardMaterial({ color: 0x1b2347, metalness: .6, roughness: .4 }));
+  p.position.set(x, .4, 0); court.add(p);
+});
+
+/* ---------------- clickable / glow registry ---------------- */
+const clickables = [], pulses = [];
+function clickable(mesh, sec, url, root) { mesh.userData = { sec, url, root: root || mesh }; clickables.push(mesh); }
+function glowRing(parent, r, x = 0, z = 0) {
+  const m = new THREE.Mesh(new THREE.RingGeometry(r * .86, r, 56),
+    new THREE.MeshBasicMaterial({ color: 0xd9ff43, transparent: true, opacity: .75, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending }));
+  m.rotation.x = -Math.PI / 2; m.position.set(x, .03, z); parent.add(m); pulses.push({ m, ph: Math.random() * 6 }); return m;
+}
+
+/* ---------------- the ball ---------------- */
+const ball = new THREE.Group(); scene.add(ball);
+{
+  const c = cv(256, 128), g = c.getContext('2d'); g.fillStyle = '#d9ff43'; g.fillRect(0, 0, 256, 128);
+  g.fillStyle = '#7d9418';
+  for (let i = 0; i < 46; i++) { g.beginPath(); g.arc(Math.random() * 256, 14 + Math.random() * 100, 4.5, 0, 7); g.fill(); }
+  const b = new THREE.Mesh(new THREE.SphereGeometry(.11, 28, 20), new THREE.MeshStandardMaterial({ map: tex(c), emissive: 0xd9ff43, emissiveIntensity: .3, roughness: .5 }));
+  ball.add(b);
+  const hit = new THREE.Mesh(new THREE.SphereGeometry(.42, 8, 8), new THREE.MeshBasicMaterial({ visible: false }));
+  ball.add(hit); clickable(hit, -1, null, ball);
+}
+const shadow = new THREE.Mesh(new THREE.CircleGeometry(.14, 20), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: .4, depthWrite: false }));
+shadow.rotation.x = -Math.PI / 2; shadow.position.y = .012; scene.add(shadow);
+
+/* ---------------- players (the scramble shuffle) ---------------- */
+const PCOL = [0xff6b5b, 0x5eead4, 0xa78bfa, 0xffc83a];
+const SLOT = [[-1.2, 2.45], [1.2, 2.45], [-1.2, -2.45], [1.2, -2.45]];
+const ROUNDS = [[0, 1, 2, 3], [0, 2, 1, 3], [0, 3, 1, 2]];  // slot → player (3 unique pairings)
+const players = PCOL.map((c, i) => {
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.CapsuleGeometry(.15, .36, 6, 14), new THREE.MeshStandardMaterial({ color: c, roughness: .5 }));
+  body.position.y = .36; g.add(body);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(.11, 18, 14), new THREE.MeshStandardMaterial({ color: 0xf2d3b8, roughness: .7 }));
+  head.position.y = .79; g.add(head);
+  const pad = new THREE.Group();
+  const face = new THREE.Mesh(new THREE.CylinderGeometry(.12, .12, .018, 20), new THREE.MeshStandardMaterial({ color: 0x151b38, roughness: .4 }));
+  face.rotation.x = Math.PI / 2; face.position.y = .1; pad.add(face);
+  const handle = new THREE.Mesh(new THREE.BoxGeometry(.03, .1, .025), new THREE.MeshStandardMaterial({ color: 0xd9ff43 }));
+  pad.add(handle); pad.position.set(.24, .5, .2); pad.rotation.z = -.4; g.add(pad);
+  const sh = new THREE.Mesh(new THREE.CircleGeometry(.24, 20), new THREE.MeshBasicMaterial({ color: 0, transparent: true, opacity: .35, depthWrite: false }));
+  sh.rotation.x = -Math.PI / 2; sh.position.y = .012; g.add(sh);
+  scene.add(g);
+  return { g, pad, from: new THREE.Vector2(...SLOT[i]), to: new THREE.Vector2(...SLOT[i]), u: 1, i };
+});
+let round = 0, roundClock = 0;
+function setRound(r, snap) {
+  round = r;
+  players.forEach(p => {
+    const s = SLOT[ROUNDS[r].indexOf(p.i)];
+    p.from.set(p.g.position.x, p.g.position.z); p.to.set(s[0], s[1]); p.u = snap ? 1 : 0;
+    if (snap) { p.from.copy(p.to); }
+  });
+}
+players.forEach(p => p.g.position.set(SLOT[p.i][0], 0, SLOT[p.i][1]));
+setRound(0, true);
+const roundLabel = makeLabel(512, 112, 2.6, (g, w, h, n = 1) => {
+  g.fillStyle = 'rgba(10,15,34,.82)'; rr(g, 6, 6, w - 12, h - 12, 44); g.fill();
+  g.strokeStyle = 'rgba(217,255,67,.8)'; g.lineWidth = 3; g.stroke();
+  g.fillStyle = '#d9ff43'; g.font = `800 44px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(`Round ${n} · new partners!`, w / 2, h / 2 + 2);
+});
+roundLabel.sprite.position.set(0, 2.5, 0); scene.add(roundLabel.sprite);
+
+/* ---------------- STATION 1: Dink Daily notebook ---------------- */
+const journal = new THREE.Group(); journal.position.set(-4.6, 0, 2.0); journal.rotation.y = .8; scene.add(journal);
+const nb = new THREE.Group(); nb.position.y = 1.0; journal.add(nb);
+{
+  const cover = drawn(512, 700, (g, w, h) => {
+    const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, '#16224a'); gr.addColorStop(1, '#0c1330');
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    g.strokeStyle = 'rgba(217,255,67,.35)'; g.lineWidth = 4; rr(g, 26, 26, w - 52, h - 52, 22); g.stroke();
+    g.fillStyle = '#d9ff43'; g.beginPath(); g.arc(256, 220, 78, 0, 7); g.fill();
+    g.fillStyle = '#0a0f1f'; [[225, 190], [285, 180], [300, 245], [235, 265], [200, 235]].forEach(([x, y]) => { g.beginPath(); g.arc(x, y, 11, 0, 7); g.fill(); });
+    g.fillStyle = '#f4f7ff'; g.textAlign = 'center'; g.font = `800 92px ${FONT}`; g.fillText('DINK', 256, 430); g.fillText('DAILY', 256, 520);
+    g.fillStyle = '#a3afd0'; g.font = `600 26px ${FONT}`; g.fillText('games · sessions · partners', 256, 590);
+  });
+  const side = new THREE.MeshStandardMaterial({ color: 0xe9eefc, roughness: .9 });
+  const front = new THREE.MeshStandardMaterial({ map: cover.tex, roughness: .6 });
+  const body = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.5, .17), [side, side, side, side, front, new THREE.MeshStandardMaterial({ color: 0x0c1330 })]);
+  nb.add(body); clickable(body, 1, PT.CONFIG.dinkUrl, journal);
+  const band = new THREE.Mesh(new THREE.BoxGeometry(.05, 1.52, .19), new THREE.MeshStandardMaterial({ color: 0xff6b5b }));
+  band.position.x = .38; nb.add(band);
+}
+const cardDefs = [
+  { tag: 'GAME', big: 'W 11–7', sub: 'with Sam · Tue night', c: '#d9ff43', p: [1.25, 1.45, .45], r: -.25 },
+  { tag: 'SESSION', big: '★★★★☆', sub: 'Clicked: cross-court dinks', c: '#5eead4', p: [-1.25, 1.05, .6], r: .3 },
+  { tag: 'PARTNER RECORD', big: '7 – 2', sub: 'with Priya', c: '#ff8a7a', p: [.3, 2.05, .35], r: -.05 }
+];
+const cards = cardDefs.map((d, i) => {
+  const t = drawn(512, 320, (g, w, h) => {
+    g.fillStyle = 'rgba(14,21,48,.96)'; rr(g, 4, 4, w - 8, h - 8, 30); g.fill();
+    g.strokeStyle = d.c; g.lineWidth = 4; g.stroke();
+    g.fillStyle = d.c; g.font = `700 26px ${FONT}`; g.textAlign = 'left'; g.fillText(d.tag, 34, 62);
+    g.fillStyle = '#f4f7ff'; g.font = `800 98px ${FONT}`; g.fillText(d.big, 32, 176);
+    g.fillStyle = '#a3afd0'; g.font = `600 30px ${FONT}`; g.fillText(d.sub, 34, 262);
+  });
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(1.5, .94), new THREE.MeshBasicMaterial({ map: t.tex, transparent: true, side: THREE.DoubleSide }));
+  m.position.set(...d.p); m.rotation.y = d.r; journal.add(m); clickable(m, 1, PT.CONFIG.dinkUrl, journal);
+  return { m, base: d.p[1], ph: i * 2.1 };
+});
+glowRing(journal, 1.15, 0, 0);
+
+/* ---------------- STATION 2: payout podium ---------------- */
+const podium = new THREE.Group(); podium.position.set(4.9, 0, 2.4); podium.rotation.y = -.5; scene.add(podium);
+const coins = [];
+{
+  const spec = [{ n: '2', x: -.7, h: .55, c: 6 }, { n: '1', x: 0, h: .85, c: 10 }, { n: '3', x: .7, h: .38, c: 4 }];
+  spec.forEach(s => {
+    const d = drawn(128, 128, (g, w, h) => {
+      g.fillStyle = '#1a2552'; g.fillRect(0, 0, w, h);
+      g.fillStyle = '#d9ff43'; g.font = `800 92px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s.n, 64, 70);
+    });
+    const side = new THREE.MeshStandardMaterial({ color: 0x24336e, roughness: .6 });
+    const top = new THREE.MeshStandardMaterial({ map: d.tex, roughness: .5 });
+    const b = new THREE.Mesh(new THREE.BoxGeometry(.64, s.h, .64), [side, side, top, side, side, side]);
+    b.position.set(s.x, s.h / 2, 0); podium.add(b); clickable(b, 2, PT.CONFIG.scrambleUrl, podium);
+    const st = new THREE.Group(); st.position.set(s.x, s.h + .02, 0);
+    for (let k = 0; k < s.c; k++) {
+      const coin = new THREE.Mesh(new THREE.CylinderGeometry(.2, .2, .035, 20), new THREE.MeshStandardMaterial({ color: 0xffc83a, metalness: .7, roughness: .3, emissive: 0x3a2400 }));
+      coin.position.y = .02 + k * .04; coin.rotation.y = k * .5; st.add(coin);
+    }
+    podium.add(st); coins.push(st);
+  });
+}
+glowRing(podium, 1.35, 0, 0);
+
+/* ---------------- STATION 3: PBAR rating ladder ---------------- */
+const ladder = new THREE.Group(); ladder.position.set(0, 0, -9.2); scene.add(ladder);
+const BARS = 7, barTops = [];
+{
+  const base = new THREE.Mesh(new THREE.BoxGeometry(6, .12, 1.4), new THREE.MeshStandardMaterial({ color: 0x131c40, roughness: .6 }));
+  base.position.y = .06; ladder.add(base); clickable(base, 3, PT.CONFIG.scrambleUrl, ladder);
+  for (let i = 0; i < BARS; i++) {
+    const h = .55 + i * .42, x = (i - (BARS - 1) / 2) * .82;
+    const c = new THREE.Color(0x2dd4bf).lerp(new THREE.Color(0xd9ff43), i / (BARS - 1));
+    const face = drawn(128, 128, (g, w, hh) => {
+      g.fillStyle = '#' + c.getHexString(); g.fillRect(0, 0, w, hh);
+      g.fillStyle = '#0a0f1f'; g.font = `800 50px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText((2 + i).toFixed(1), 64, 66);
+    });
+    const sideM = new THREE.MeshStandardMaterial({ color: c, roughness: .4, emissive: c, emissiveIntensity: .22 });
+    const b = new THREE.Mesh(new THREE.BoxGeometry(.6, h, .6), [sideM, sideM, sideM, sideM, new THREE.MeshStandardMaterial({ map: face.tex, roughness: .5 }), sideM]);
+    b.position.set(x, .12 + h / 2, 0); ladder.add(b); clickable(b, 3, PT.CONFIG.scrambleUrl, ladder);
+    barTops.push(new THREE.Vector3(x, .12 + h + .32, 0));
+  }
+}
+const marker = new THREE.Mesh(new THREE.SphereGeometry(.2, 24, 18), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+ladder.add(marker);
+const markerGlow = new THREE.Mesh(new THREE.SphereGeometry(.38, 20, 14), new THREE.MeshBasicMaterial({ color: 0xd9ff43, transparent: true, opacity: .35, blending: THREE.AdditiveBlending, depthWrite: false }));
+marker.add(markerGlow);
+const pbarLabel = makeLabel(384, 112, 1.9, (g, w, h, v = 2.0) => {
+  g.fillStyle = 'rgba(10,15,34,.85)'; rr(g, 6, 6, w - 12, h - 12, 44); g.fill();
+  g.strokeStyle = '#d9ff43'; g.lineWidth = 3; g.stroke();
+  g.fillStyle = '#f4f7ff'; g.font = `800 46px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText('PBAR ', w / 2 - 52, h / 2 + 2);
+  g.fillStyle = '#d9ff43'; g.fillText(v.toFixed(1), w / 2 + 70, h / 2 + 2);
+});
+ladder.add(pbarLabel.sprite);
+let pbarShown = -1;
+glowRing(ladder, 3.4, 0, .1).scale.set(1, .22, 1);
+
+/* ---------------- STATION 4: white-label club sign ---------------- */
+const sign = new THREE.Group(); sign.position.set(4.9, 0, -2.6); sign.rotation.y = -.7; scene.add(sign);
+const accentMat = new THREE.MeshStandardMaterial({ color: cur.accent, emissive: cur.accent, emissiveIntensity: .6 });
+const signTex = drawn(1024, 440, (g, w, h) => {
+  const th = PT.THEMES[PT.state.theme], name = PT.clubName();
+  const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, th.outer); gr.addColorStop(1, th.play);
+  g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  g.strokeStyle = th.accent; g.lineWidth = 10; g.strokeRect(22, 22, w - 44, h - 44);
+  const ini = name.split(/\s+/).filter(Boolean).slice(0, 2).map(s => s[0].toUpperCase()).join('') || 'C';
+  g.fillStyle = th.accent; g.beginPath(); g.arc(160, h / 2, 100, 0, 7); g.fill();
+  g.fillStyle = th.outer; g.font = `800 96px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(ini, 160, h / 2 + 6);
+  g.textAlign = 'left'; g.fillStyle = '#ffffff';
+  let size = 104; g.font = `800 ${size}px ${FONT}`;
+  while (g.measureText(name).width > 640 && size > 40) { size -= 4; g.font = `800 ${size}px ${FONT}`; }
+  g.fillText(name, 300, h / 2 - 22);
+  g.fillStyle = th.accent; g.font = `700 34px ${FONT}`; g.fillText('PRIVATE CLUB  ·  SCRAMBLE  ·  PBAR', 302, h / 2 + 70);
+});
+{
+  [-1.5, 1.5].forEach(x => { const p = new THREE.Mesh(new THREE.CylinderGeometry(.06, .06, 2.4, 12), new THREE.MeshStandardMaterial({ color: 0x1b2347, metalness: .5, roughness: .5 })); p.position.set(x, 1.2, 0); sign.add(p); });
+  const edge = new THREE.MeshStandardMaterial({ color: 0x0c1330 });
+  const board = new THREE.Mesh(new THREE.BoxGeometry(3.4, 1.46, .1), [edge, edge, edge, edge, new THREE.MeshStandardMaterial({ map: signTex.tex, roughness: .5 }), edge]);
+  board.position.y = 1.85; sign.add(board); clickable(board, 4, 'club', sign);
+  for (let i = 0; i < 9; i++) { const b = new THREE.Mesh(new THREE.SphereGeometry(.05, 10, 8), accentMat); b.position.set(-1.6 + i * .4, 2.62, .06); sign.add(b); }
+}
+glowRing(sign, 1.7, 0, .3);
+
+/* ---------------- dust motes ---------------- */
+const NP = 220, pArr = new Float32Array(NP * 3);
+for (let i = 0; i < NP; i++) { pArr[i * 3] = (Math.random() - .5) * 26; pArr[i * 3 + 1] = Math.random() * 7; pArr[i * 3 + 2] = (Math.random() - .5) * 32; }
+const pGeo = new THREE.BufferGeometry(); pGeo.setAttribute('position', new THREE.BufferAttribute(pArr, 3));
+scene.add(new THREE.Points(pGeo, new THREE.PointsMaterial({ color: 0xd9ff43, size: .055, transparent: true, opacity: .55, depthWrite: false, blending: THREE.AdditiveBlending })));
+
+/* ---------------- camera path ---------------- */
+const STOPS = [
+  { p: [5.8, 7.2, 12.5], l: [0, .4, 0] },        // 0 home
+  { p: [.8, 2.8, 7.4],   l: [-3.7, 1.1, 1.6] },  // 1 dink daily
+  { p: [2.8, 14, 10],    l: [1.6, 0, .8] },      // 2 scramble
+  { p: [3.2, 4.4, .8],   l: [0, 1.5, -9] },      // 3 pbar
+  { p: [-3.8, 5.2, 9.8], l: [2.4, 1.0, -1.2] },  // 4 clubs
+  { p: [0, 13.5, 11.5],  l: [0, 0, 0] }          // 5 join
+];
+const mk = k => new THREE.CatmullRomCurve3(STOPS.map(s => new THREE.Vector3(...s[k])), false, 'centripetal');
+const pathP = mk('p'), pathL = mk('l');
+const SHIFT = [1, 1, 1, 1, 1, .2];                // how far to push the scene out from under the text panel
+
+/* ---------------- layout ---------------- */
+let W = 1, H = 1;
+function resize() {
+  W = innerWidth; H = innerHeight;
+  renderer.setSize(W, H, false);
+  camera.aspect = W / H; camera.fov = W < 760 ? 60 : (W / H < 1.2 ? 52 : 42);
+  camera.updateProjectionMatrix(); PT.measure();
+}
+addEventListener('resize', resize); resize();
+
+/* ---------------- pointer: parallax, hover, tap ---------------- */
+const ptr = { x: 0, y: 0, tx: 0, ty: 0 }, ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+let hovered = null, down = null;
+addEventListener('pointermove', e => {
+  ptr.tx = e.clientX / W * 2 - 1; ptr.ty = e.clientY / H * 2 - 1;
+  if (e.target !== canvas) { hovered = null; canvas.style.cursor = ''; return; }
+  pick(e);
+});
+function pick(e) {
+  ndc.set(e.clientX / W * 2 - 1, -(e.clientY / H) * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+  const hit = ray.intersectObjects(clickables, false)[0];
+  hovered = hit ? hit.object : null;
+  canvas.style.cursor = hovered ? 'pointer' : '';
+}
+canvas.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY, t: performance.now() }; });
+let dinkCount = 0;
+canvas.addEventListener('pointerup', e => {
+  if (!down) return;
+  const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y), dt = performance.now() - down.t; down = null;
+  if (moved > 10 || dt > 600) return;
+  pick(e); if (!hovered) return;
+  const u = hovered.userData;
+  if (u.sec === -1) {   // easter egg: the ball
+    dinkCount++; const el = document.getElementById('dinks');
+    el.textContent = `Dinks: ${dinkCount}`; el.classList.add('show');
+    if (dinkCount === 5) PT.toast('Soft hands. Keep it in the kitchen.');
+    if (dinkCount === 15) PT.toast('Okay, okay. Go play real pickleball.');
+    return;
+  }
+  const here = Math.round(tCur);
+  if (here === u.sec) {   // already at this stop → open the thing
+    if (u.url === 'club') location.href = PT.mailto('demo'); else location.href = u.url;
+  } else document.querySelectorAll('.stop')[u.sec].scrollIntoView({ behavior: 'smooth' });
+});
+
+/* ---------------- club theme wiring ---------------- */
+const target = { play: col(T.classic.play), kitchen: col(T.classic.kitchen), outer: col(T.classic.outer), accent: col(T.classic.accent) };
+function applyTheme(key) { const th = T[key]; for (const k in target) target[k].set(th[k]); }
+document.addEventListener('pt-club', () => signTex.redraw());
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => redraws.forEach(r => r()));
+
+/* ---------------- main loop ---------------- */
+const clock = new THREE.Clock();
+let tCur = PT.getT(), lastTheme = '';
+const smooth = x => x * x * (3 - 2 * x);
+const tmpP = new THREE.Vector3(), tmpL = new THREE.Vector3();
+
+function frame() {
+  const dt = Math.min(clock.getDelta(), .05), time = clock.elapsedTime;
+  const tT = PT.getT();
+  tCur += (tT - tCur) * (1 - Math.exp(-dt * (reduce ? 60 : 3.4)));
+  const tc = Math.max(0, Math.min(STOPS.length - 1, tCur)), u = tc / (STOPS.length - 1);
+
+  // camera
+  pathP.getPoint(u, tmpP); pathL.getPoint(u, tmpL);
+  ptr.x += (ptr.tx - ptr.x) * (1 - Math.exp(-dt * 3)); ptr.y += (ptr.ty - ptr.y) * (1 - Math.exp(-dt * 3));
+  const idle = reduce ? 0 : 1;
+  if (W < 760) tmpP.sub(tmpL).multiplyScalar(1.22).add(tmpL);
+  camera.position.set(tmpP.x + Math.sin(time * .23) * .18 * idle, tmpP.y + Math.sin(time * .31) * .1 * idle, tmpP.z);
+  camera.lookAt(tmpL);
+  if (!reduce) { camera.translateX(ptr.x * .35); camera.translateY(-ptr.y * .2); }
+
+  // slide the scene out from behind the text panel
+  const i0 = Math.floor(tc), i1 = Math.min(i0 + 1, SHIFT.length - 1), s = SHIFT[i0] + (SHIFT[i1] - SHIFT[i0]) * smooth(tc - i0);
+  if (W < 760) camera.setViewOffset(W, H, 0, H * .2 * s, W, H);
+  else camera.setViewOffset(W, H, -W * .16 * s, 0, W, H);
+
+  // theme: the court dresses up only while you're at "For clubs"
+  const atClubs = Math.abs(tCur - 4) < .7;
+  const key = atClubs ? PT.state.theme : 'classic';
+  if (key !== lastTheme) { lastTheme = key; applyTheme(key); }
+  const k = 1 - Math.exp(-dt * 4);
+  ['play', 'kitchen', 'outer', 'accent'].forEach(n => cur[n].lerp(target[n], k));
+  mat.play.color.copy(cur.play); mat.kitchen.color.copy(cur.kitchen); mat.outer.color.copy(cur.outer);
+  accentMat.color.copy(col(PT.THEMES[PT.state.theme].accent)); accentMat.emissive.copy(accentMat.color);
+
+  // ball: a never-ending dink rally across the kitchen
+  const per = 1.15, ph = time / per, seg = Math.floor(ph), f = ph - seg;
+  const dir = seg % 2 === 0 ? 1 : -1, zA = 1.3 * dir, zB = -1.3 * dir;
+  const xA = Math.sin(seg * 1.7) * .9, xB = Math.sin((seg + 1) * 1.7) * .9;
+  const by = .13 + 4 * .95 * f * (1 - f);
+  ball.position.set(xA + (xB - xA) * f, by, zA + (zB - zA) * f);
+  ball.rotation.x += dt * 6; shadow.position.set(ball.position.x, .012, ball.position.z);
+  shadow.scale.setScalar(1 - Math.min(.5, by * .3)); shadow.material.opacity = .42 - by * .12;
+
+  // players: shuffle partners every few seconds
+  roundClock += dt;
+  if (roundClock > 3.8) { roundClock = 0; setRound((round + 1) % 3, false); roundLabel.redraw(((round) % 3) + 1); }
+  players.forEach(p => {
+    if (p.u < 1) p.u = Math.min(1, p.u + dt / 1.1);
+    const e = smooth(p.u), x = p.from.x + (p.to.x - p.from.x) * e, z = p.from.y + (p.to.y - p.from.y) * e;
+    p.g.position.set(x, Math.sin(p.u * Math.PI) * .22 * (p.u < 1 ? 1 : 0) + Math.abs(Math.sin(time * 3 + p.i)) * .02, z);
+    p.g.rotation.y = p.to.y > 0 ? Math.PI : 0;
+    p.pad.rotation.z = -.4 + Math.sin(time * 5 + p.i * 2) * .12;
+  });
+  roundLabel.sprite.material.opacity = Math.max(0, 1 - Math.abs(tCur - 2) * 1.6);
+  roundLabel.sprite.position.y = 2.5 + Math.sin(time * 1.4) * .05;
+
+  // notebook cards bob
+  nb.position.y = 1.0 + Math.sin(time * 1.1) * .06; nb.rotation.y = Math.sin(time * .6) * .08;
+  cards.forEach(c => { c.m.position.y = c.base + Math.sin(time * 1.3 + c.ph) * .08; });
+
+  // coins spin
+  coins.forEach((c, i) => { c.rotation.y = time * (.6 + i * .1); });
+
+  // PBAR marker climbs the ladder (win → up; it never steps down mid-climb)
+  const climb = (time * .55) % (BARS + 1.2), pos = Math.min(BARS - 1, climb);
+  const bi = Math.min(BARS - 2, Math.floor(pos)), bf = pos - bi;
+  const a = barTops[bi], b = barTops[Math.min(BARS - 1, bi + 1)];
+  marker.position.set(a.x + (b.x - a.x) * bf, a.y + (b.y - a.y) * bf + Math.sin(bf * Math.PI) * .45, 0);
+  markerGlow.scale.setScalar(1 + Math.sin(time * 6) * .12);
+  const val = Math.round((2 + pos) * 10) / 10;
+  if (val !== pbarShown) { pbarShown = val; pbarLabel.redraw(val); }
+  pbarLabel.sprite.position.set(marker.position.x, marker.position.y + .62, 0);
+  pbarLabel.sprite.material.opacity = Math.max(0, 1 - Math.abs(tCur - 3) * 1.4);
+
+  // glow rings pulse; hovered prop swells
+  pulses.forEach(p => { const sc = 1 + Math.sin(time * 2.2 + p.ph) * .05; p.m.scale.x = sc * (p.m.scale.x > 0 ? 1 : 1); p.m.material.opacity = .45 + Math.sin(time * 2.2 + p.ph) * .3; });
+  const roots = new Set(clickables.map(c => c.userData.root));
+  roots.forEach(r => { const tgt = hovered && hovered.userData.root === r && r !== ball ? 1.06 : 1; r.scale.x += (tgt - r.scale.x) * .15; r.scale.y = r.scale.z = r.scale.x; });
+
+  // motes drift upward
+  for (let i = 0; i < NP; i++) { let y = pArr[i * 3 + 1] + dt * (.1 + (i % 7) * .02); if (y > 7) y = 0; pArr[i * 3 + 1] = y; }
+  pGeo.attributes.position.needsUpdate = true;
+
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+frame();
+</script>
+</body>
+</html>
