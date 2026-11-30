@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>paddletap style guide</title>
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Antonio';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/antonio-500.woff2) format('woff2')}
+@font-face{font-family:'Antonio';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/antonio-700.woff2) format('woff2')}
+
+:root{
+  --ink:#0a0f1f; --ink2:#121a33; --paper:#f4f7ff; --mute:#a3afd0;
+  --ball:#d9ff43; --teal:#5eead4; --steel:#8fa3c2;
+  --glass:rgba(10,15,34,.66); --line:rgba(255,255,255,.14);
+  --display:'Antonio','Instrument Sans',system-ui,sans-serif;
+  --body:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--paper);font-family:var(--body);line-height:1.55;background:radial-gradient(120% 90% at 70% 0%,#17224a 0%,var(--ink) 60%) fixed;-webkit-font-smoothing:antialiased}
+a{color:var(--ball)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+header.sg{padding:72px 0 28px}
+header.sg .tag{font:700 .72rem/1 var(--body);letter-spacing:.17em;text-transform:uppercase;color:var(--ball);margin:0 0 14px}
+header.sg h1{font:700 clamp(3rem,9vw,5.6rem)/1 var(--display);letter-spacing:.01em;margin:0 0 14px}
+header.sg h1 em{font-style:normal;color:var(--ball)}
+header.sg p{max-width:640px;color:#d3dbf3;font-size:1.05rem;margin:0}
+nav.toc{position:sticky;top:0;z-index:10;background:rgba(10,15,31,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+nav.toc a{white-space:nowrap;text-decoration:none;color:var(--mute);font-weight:600;font-size:.86rem;padding:.4em .85em;border-radius:99px}
+nav.toc a:hover{color:var(--paper);background:rgba(255,255,255,.08)}
+section.sec{padding:56px 0 8px;border-top:1px solid var(--line);margin-top:40px}
+section.sec:first-of-type{border-top:0;margin-top:0}
+h2{font:700 clamp(2.3rem,5.6vw,3.3rem)/1 var(--display);letter-spacing:.01em;margin:0 0 8px}
+h2 em{font-style:normal;color:var(--ball)}
+h3{font:700 .78rem/1 var(--body);letter-spacing:.15em;text-transform:uppercase;color:var(--mute);margin:34px 0 14px}
+p.lead{color:#d3dbf3;max-width:680px;margin:0 0 20px}
+p.note{color:var(--mute);font-size:.9rem;max-width:720px}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.84em}
+code{overflow-wrap:anywhere;background:rgba(255,255,255,.08);padding:.12em .4em;border-radius:6px;color:var(--paper)}
+pre{margin:0;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:16px;padding:16px 18px;overflow:auto;font:500 .8rem/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:#dfe6fb}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.card{border:1px solid var(--line);border-radius:22px;background:rgba(255,255,255,.04);padding:18px}
+.sw{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:rgba(255,255,255,.04)}
+.sw .chip{height:92px;display:flex;align-items:flex-end;padding:10px 12px;font:700 1.7rem/1 var(--display)}
+.sw .meta{padding:12px 14px;font-size:.82rem;color:var(--mute)}
+.sw .meta b{display:block;color:var(--paper);font-size:.95rem;margin-bottom:2px}
+.sw .meta .mono{color:#dfe6fb}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th{font:700 .72rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.07);vertical-align:top;color:#d3dbf3}
+td b{color:var(--paper)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.03)}
+.logos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.logocell{border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;align-items:center;gap:14px;background:#0a0f1f}
+.logocell svg{width:100%;height:auto;overflow:visible}
+.logocell .sizes{display:flex;gap:16px;align-items:flex-end}
+.logocell .sizes svg:nth-child(1){width:48px;height:48px}
+.logocell .sizes svg:nth-child(2){width:32px;height:32px}
+.logocell .sizes svg:nth-child(3){width:20px;height:20px}
+.logocell small{color:var(--mute);text-align:center;font-size:.8rem}
+.wordmark{font:500 2.6rem/1 var(--display);letter-spacing:.07em}
+.wordmark b{color:var(--ball);font-weight:500}
+.wordmark i{font-style:normal;color:var(--paper);font-weight:500}
+.spec-d{font-family:var(--display);font-weight:700;letter-spacing:.01em}
+.spec-row{display:grid;grid-template-columns:140px 1fr;gap:16px;align-items:baseline;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.spec-row .k{color:var(--mute);font-size:.8rem}
+.spec-row .k b{display:block;color:var(--paper);font-size:.88rem}
+@media (max-width:640px){.spec-row{grid-template-columns:1fr;gap:6px}}
+/* live components, copied from the site */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;padding:.85em 1.3em;border-radius:999px;font:700 .98rem/1 var(--body);text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .18s, box-shadow .18s, background .18s}
+.btn .ar{transition:transform .18s}.btn:hover .ar{transform:translateX(4px)}.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--ball);color:var(--ink);box-shadow:0 8px 30px -8px rgba(217,255,67,.55)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 14px 34px -8px rgba(217,255,67,.75)}
+.btn.ghost{border-color:var(--line);background:rgba(255,255,255,.05);color:var(--paper)}
+.btn.ghost:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
+.btn.sm{padding:.65em 1.05em;font-size:.88rem}
+.btn:focus-visible,input:focus-visible{outline:2px solid var(--ball);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.eyebrow{margin:0 0 12px;font:700 .72rem/1 var(--body);letter-spacing:.17em;text-transform:uppercase;color:var(--ball)}
+.eyebrow span{color:var(--mute);margin-right:.7em}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:0;padding:0;list-style:none}
+.chips li{font-size:.78rem;font-weight:600;padding:.4em .8em;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#dfe6fb}
+.panel{width:100%;max-width:490px;background:var(--glass);border:1px solid var(--line);border-radius:26px;padding:26px;backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);box-shadow:0 30px 80px -30px rgba(0,0,0,.7)}
+.panel h2{font-size:clamp(2rem,5vw,3rem);line-height:.98;margin:0 0 14px}
+.panel p{margin:0 0 14px;color:#d3dbf3}
+.stage{padding:28px;border-radius:26px;background:radial-gradient(120% 120% at 70% 0%,#1d2b5c,#0a0f1f 70%);border:1px solid var(--line)}
+.pill-nav{max-width:100%;overflow-x:auto;scrollbar-width:none;display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--glass);border:1px solid var(--line)}
+.pill-nav a{white-space:nowrap;padding:.5em .95em;border-radius:999px;text-decoration:none;font-weight:600;font-size:.9rem;color:var(--steel)}
+.pill-nav a.on{background:var(--paper);color:var(--ink)}
+.pill-nav a.soon{opacity:.72}
+.pill-nav a.soon:after{content:"soon";margin-left:.45em;font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:var(--ball);padding:.15em .5em;border-radius:99px;vertical-align:.12em}
+.hint{font-size:.82rem;color:var(--mute);display:flex;align-items:center;gap:8px;margin:0}
+.hint:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ball);box-shadow:0 0 0 0 rgba(217,255,67,.7);animation:ping 1.8s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 12px rgba(217,255,67,0)}100%{box-shadow:0 0 0 0 rgba(217,255,67,0)}}
+.field span{display:block;font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.field input{width:100%;font:600 1rem var(--body);color:var(--paper);background:rgba(255,255,255,.07);border:1.5px solid var(--line);border-radius:14px;padding:.8em 1em}
+.club-sw{display:flex;gap:10px}
+.club-sw i{width:42px;height:42px;border-radius:50%;border:2px solid transparent;display:block}
+.club-sw i.on{border-color:var(--paper);box-shadow:0 0 0 3px var(--ink),0 0 0 5px var(--paper)}
+.radius-demo{display:flex;gap:14px;flex-wrap:wrap}
+.radius-demo div{width:96px;height:64px;border:1.5px solid var(--steel);display:grid;place-items:center;font-size:.72rem;color:var(--mute);text-align:center}
+.do,.dont{border-radius:18px;padding:16px 18px;border:1px solid var(--line);font-size:.92rem}
+.do{background:rgba(217,255,67,.07);border-color:rgba(217,255,67,.35)}
+.dont{background:rgba(143,163,194,.08);border-color:rgba(143,163,194,.4)}
+.do b,.dont b{display:block;font:800 .72rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+.do b{color:var(--ball)}.dont b{color:var(--steel)}
+.do ul,.dont ul{margin:0;padding-left:1.1em;color:#d3dbf3}
+.do li,.dont li{margin:.2em 0}
+footer.sg{padding:60px 0 80px;color:var(--mute);font-size:.85rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hint:before{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="sg"><div class="wrap">
+  <p class="tag">paddletap.cc · Style guide v1</p>
+  <h1>Tap paddles.<br>Then <em>tap in.</em></h1>
+  <p>The visual and verbal rules behind the Paddle Tap landing page and the apps around it, so new sections, props and products still feel like one place. Everything here is taken from the live <code>index.html</code>; if the site changes, change this page too.</p>
+</div></header>
+
+<nav class="toc"><div class="wrap">
+  <a href="#brand">Logo</a><a href="#color">Color</a><a href="#type">Type</a><a href="#voice">Voice</a><a href="#components">Components</a><a href="#layout">Layout</a><a href="#motion">Motion</a><a href="#scene">3D scene</a><a href="#a11y">Access</a><a href="#tokens">Tokens</a><a href="#todo">Open items</a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- ============ LOGO ============ -->
+<section class="sec" id="brand">
+  <h2>The <em>logo</em></h2>
+  <p class="lead">Two paddles, tapping. One solid color for the paddles and handles, tape lines cut all the way through (they show whatever color the item is printed on), and a few faint rays where the paddles meet. Pick the colorway by the color of the blank: light logos on dark blanks, blue-grey on light blanks.</p>
+  <div class="logos">
+    <div class="logocell" style="background:#0a0f1f"><div style="width:100%;max-width:300px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 189.8" role="img" aria-label="paddletap.cc">
+  <title>paddletap.cc</title>
+  <g transform="translate(70.00 -14) scale(2.5)" fill="none" stroke="#d9ff43" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+  <defs><clipPath id="hc-yellow"><path d="M-2.2 -9 V2.1 C-2.2 3.5 -2.75 4.3 -2.75 5.9 Q-2.75 7.9 -1.75 7.9 H1.75 Q2.75 7.9 2.75 5.9 C2.75 4.3 2.2 3.5 2.2 2.1 V-9 Z"/></clipPath><clipPath id="hu-yellow-L"><rect x="-12" y="-32" width="24" height="26.6"/></clipPath><mask id="tm-yellow-L" maskUnits="userSpaceOnUse" x="-6" y="-8" width="12" height="18"><rect x="-6" y="-8" width="12" height="18" fill="#fff" stroke="none"/><path d="M-2.60 -4.20 L2.60 -6.20 M-2.60 -1.40 L2.60 -3.40 M-2.60 1.40 L2.60 -0.60 M-2.90 4.20 L2.61 2.20 M-3.15 6.60 L2.96 4.60" fill="none" stroke="#000" stroke-width="0.5" stroke-linecap="butt"/></mask><clipPath id="hu-yellow-R"><rect x="-12" y="-32" width="24" height="26.6"/></clipPath><mask id="tm-yellow-R" maskUnits="userSpaceOnUse" x="-6" y="-8" width="12" height="18"><rect x="-6" y="-8" width="12" height="18" fill="#fff" stroke="none"/><path d="M-2.60 -4.20 L2.60 -6.20 M-2.60 -1.40 L2.60 -3.40 M-2.60 1.40 L2.60 -0.60 M-2.90 4.20 L2.61 2.20 M-3.15 6.60 L2.96 4.60" fill="none" stroke="#000" stroke-width="0.5" stroke-linecap="butt"/></mask></defs><g transform="translate(16.65 51) rotate(18)"><path fill="#d9ff43" stroke="none" d="M-1.4 -5.4 L-2.8 -8.5 L-7.1 -12.4 Q-8 -13.4 -8 -14.6 V-23 Q-8 -28 -3 -28 H3 Q8 -28 8 -23 V-14.6 Q8 -13.4 7.1 -12.4 L2.8 -8.5 L1.4 -5.4 Z"/><g clip-path="url(#hu-yellow-L)"><path fill="#d9ff43" stroke="none" d="M-2.8 -8.5 Q-1.4 -7.4 -1.4 -5.4 V2.1 C-1.4 3.5 -1.95 4.3 -1.95 5.9 Q-1.95 7.1 -0.95 7.1 H0.95 Q1.95 7.1 1.95 5.9 C1.95 4.3 1.4 3.5 1.4 2.1 V-5.4 Q1.4 -7.4 2.8 -8.5 Z"/><path d="M-1.4 -5.4 V2.1 C-1.4 3.5 -1.95 4.3 -1.95 5.9 Q-1.95 7.1 -0.95 7.1 H0.95 Q1.95 7.1 1.95 5.9 C1.95 4.3 1.4 3.5 1.4 2.1 V-5.4 Q1.4 -7.4 2.8 -8.5 L7.1 -12.4 Q8 -13.4 8 -14.6 V-23 Q8 -28 3 -28 H-3 Q-8 -28 -8 -23 V-14.6 Q-8 -13.4 -7.1 -12.4 L-2.8 -8.5 Q-1.4 -7.4 -1.4 -5.4 Z"/></g><path mask="url(#tm-yellow-L)" fill="#d9ff43" stroke="#d9ff43" d="M-1.4 -5.4 V2.1 C-1.4 3.5 -1.95 4.3 -1.95 5.9 Q-1.95 7.1 -0.95 7.1 H0.95 Q1.95 7.1 1.95 5.9 C1.95 4.3 1.4 3.5 1.4 2.1 V-5.4"/></g><g transform="translate(47.35 51) rotate(-18)"><path fill="#d9ff43" stroke="none" d="M-1.4 -5.4 L-2.8 -8.5 L-7.1 -12.4 Q-8 -13.4 -8 -14.6 V-23 Q-8 -28 -3 -28 H3 Q8 -28 8 -23 V-14.6 Q8 -13.4 7.1 -12.4 L2.8 -8.5 L1.4 -5.4 Z"/><g clip-path="url(#hu-yellow-R)"><path fill="#d9ff43" stroke="none" d="M-2.8 -8.5 Q-1.4 -7.4 -1.4 -5.4 V2.1 C-1.4 3.5 -1.95 4.3 -1.95 5.9 Q-1.95 7.1 -0.95 7.1 H0.95 Q1.95 7.1 1.95 5.9 C1.95 4.3 1.4 3.5 1.4 2.1 V-5.4 Q1.4 -7.4 2.8 -8.5 Z"/><path d="M-1.4 -5.4 V2.1 C-1.4 3.5 -1.95 4.3 -1.95 5.9 Q-1.95 7.1 -0.95 7.1 H0.95 Q1.95 7.1 1.95 5.9 C1.95 4.3 1.4 3.5 1.4 2.1 V-5.4 Q1.4 -7.4 2.8 -8.5 L7.1 -12.4 Q8 -13.4 8 -14.6 V-23 Q8 -28 3 -28 H-3 Q-8 -28 -8 -23 V-14.6 Q-8 -13.4 -7.1 -12.4 L-2.8 -8.5 Q-1.4 -7.4 -1.4 -5.4 Z"/></g><path mask="url(#tm-yellow-R)" fill="#d9ff43" stroke="#d9ff43" d="M-1.4 -5.4 V2.1 C-1.4 3.5 -1.95 4.3 -1.95 5.9 Q-1.95 7.1 -0.95 7.1 H0.95 Q1.95 7.1 1.95 5.9 C1.95 4.3 1.4 3.5 1.4 2.1 V-5.4"/></g><path d="M32 20.5 V16.5 M26.5 21.4 L24.1 18.2 M37.5 21.4 L39.9 18.2" stroke-width="0.90" opacity=".55"/>
+</g>
+  <g transform="translate(65.00 180.50)" stroke="none"><path fill="#f4f7ff" d="M0 3.34V-18.14H2.62V-16.6Q2.99 -17.5 3.71 -17.9Q4.43 -18.3 5.16 -18.3Q6.48 -18.3 7.16 -17.53Q7.84 -16.77 8.07 -15.46Q8.3 -14.15 8.3 -12.5V-5.93Q8.3 -4.2 8.04 -2.81Q7.79 -1.41 7.04 -0.6Q6.29 0.22 4.78 0.22Q4.08 0.22 3.5 -0.21Q2.93 -0.63 2.62 -1.19V3.34ZM4.22 -1.97Q5.09 -1.98 5.37 -2.85Q5.65 -3.71 5.65 -5.53V-12.9Q5.65 -13.87 5.57 -14.6Q5.49 -15.33 5.19 -15.75Q4.9 -16.17 4.26 -16.17Q3.75 -16.17 3.39 -15.93Q3.02 -15.7 2.82 -14.99Q2.62 -14.29 2.62 -12.9V-5.43Q2.62 -3.71 2.93 -2.84Q3.23 -1.97 4.22 -1.97Z M19.02 0.16Q17.34 0.16 16.62 -1.13Q15.89 -2.42 15.88 -4.68V-6.31Q15.88 -7.57 16.29 -8.39Q16.7 -9.2 17.46 -9.74Q18.21 -10.28 19.24 -10.71Q20.27 -11.14 21.49 -11.62V-13.06Q21.49 -14.17 21.42 -14.86Q21.34 -15.54 21.06 -15.86Q20.78 -16.18 20.15 -16.18Q19.53 -16.18 19.22 -15.86Q18.91 -15.54 18.82 -14.85Q18.72 -14.16 18.72 -13.07V-12.41H16.11V-12.93Q16.11 -14.11 16.27 -15.1Q16.42 -16.09 16.85 -16.82Q17.28 -17.55 18.09 -17.95Q18.9 -18.36 20.21 -18.36Q21.43 -18.36 22.2 -17.98Q22.98 -17.59 23.4 -16.86Q23.82 -16.12 23.99 -15.02Q24.16 -13.93 24.16 -12.49V0H21.51V-1.62Q21.39 -1.22 21.07 -0.81Q20.75 -0.4 20.24 -0.12Q19.74 0.16 19.02 0.16ZM19.81 -1.93Q20.45 -1.93 20.9 -2.36Q21.36 -2.78 21.49 -3.2V-9.96Q20.61 -9.58 20.03 -9.25Q19.46 -8.92 19.13 -8.57Q18.81 -8.21 18.67 -7.71Q18.54 -7.22 18.54 -6.47V-4.72Q18.54 -3.24 18.8 -2.59Q19.06 -1.93 19.81 -1.93Z M34.99 0.16Q33.62 0.16 32.95 -0.63Q32.28 -1.41 32.07 -2.76Q31.85 -4.11 31.85 -5.8V-12.77Q31.85 -14.35 32.16 -15.62Q32.47 -16.88 33.23 -17.62Q33.99 -18.36 35.34 -18.36Q36.06 -18.36 36.64 -17.95Q37.21 -17.55 37.51 -16.94V-21.5H40.15V0H37.51V-1.56Q37.15 -0.65 36.49 -0.25Q35.83 0.16 34.99 0.16ZM35.92 -1.97Q36.49 -1.97 36.84 -2.27Q37.2 -2.56 37.36 -3.33Q37.53 -4.09 37.53 -5.45V-12.73Q37.53 -14.4 37.24 -15.28Q36.95 -16.17 35.98 -16.17Q35.08 -16.16 34.79 -15.3Q34.5 -14.45 34.5 -12.67V-5.32Q34.5 -4.29 34.61 -3.54Q34.71 -2.78 35.02 -2.38Q35.32 -1.97 35.92 -1.97Z M51.26 0.16Q49.9 0.16 49.23 -0.63Q48.56 -1.41 48.34 -2.76Q48.13 -4.11 48.13 -5.8V-12.77Q48.13 -14.35 48.44 -15.62Q48.75 -16.88 49.51 -17.62Q50.27 -18.36 51.61 -18.36Q52.34 -18.36 52.91 -17.95Q53.49 -17.55 53.79 -16.94V-21.5H56.43V0H53.79V-1.56Q53.43 -0.65 52.77 -0.25Q52.11 0.16 51.26 0.16ZM52.2 -1.97Q52.76 -1.97 53.12 -2.27Q53.48 -2.56 53.64 -3.33Q53.8 -4.09 53.8 -5.45V-12.73Q53.8 -14.4 53.51 -15.28Q53.22 -16.17 52.26 -16.17Q51.36 -16.16 51.07 -15.3Q50.78 -14.45 50.78 -12.67V-5.32Q50.78 -4.29 50.88 -3.54Q50.99 -2.78 51.29 -2.38Q51.6 -1.97 52.2 -1.97Z M64.69 0V-21.5H67.31V0Z M79.44 0.22Q78.12 0.22 77.31 -0.23Q76.5 -0.68 76.08 -1.51Q75.65 -2.35 75.49 -3.51Q75.34 -4.68 75.34 -6.09V-12.58Q75.34 -13.86 75.54 -14.92Q75.74 -15.97 76.21 -16.74Q76.67 -17.51 77.49 -17.93Q78.31 -18.36 79.54 -18.36Q80.8 -18.36 81.58 -17.93Q82.36 -17.51 82.77 -16.73Q83.18 -15.95 83.33 -14.87Q83.48 -13.79 83.48 -12.48V-8.96H77.99V-5.36Q77.99 -3.71 78.22 -2.84Q78.45 -1.96 79.47 -1.96Q80.14 -1.96 80.43 -2.38Q80.72 -2.79 80.79 -3.55Q80.86 -4.3 80.86 -5.32V-6.81H83.43V-6Q83.43 -4.57 83.31 -3.43Q83.18 -2.29 82.79 -1.47Q82.39 -0.65 81.59 -0.22Q80.78 0.22 79.44 0.22ZM77.98 -10.68H80.86V-12.99Q80.86 -14.04 80.78 -14.76Q80.7 -15.48 80.43 -15.85Q80.16 -16.22 79.54 -16.22Q78.84 -16.22 78.51 -15.79Q78.17 -15.37 78.08 -14.63Q77.98 -13.88 77.98 -12.9Z"/><path fill="#d9ff43" d="M94.39 0.11Q93.23 0.11 92.63 -0.17Q92.03 -0.45 91.82 -1.07Q91.61 -1.69 91.61 -2.71V-16.01H89.99V-17.94H91.61V-21.28H94.25V-17.94H96.16V-16.01H94.25V-3Q94.25 -2.55 94.37 -2.33Q94.49 -2.1 94.9 -2.03Q95.32 -1.96 96.19 -1.96V0.11Z M106.05 0.16Q104.37 0.16 103.64 -1.13Q102.92 -2.42 102.91 -4.68V-6.31Q102.91 -7.57 103.32 -8.39Q103.73 -9.2 104.48 -9.74Q105.24 -10.28 106.27 -10.71Q107.29 -11.14 108.52 -11.62V-13.06Q108.52 -14.17 108.44 -14.86Q108.37 -15.54 108.09 -15.86Q107.8 -16.18 107.17 -16.18Q106.56 -16.18 106.25 -15.86Q105.94 -15.54 105.84 -14.85Q105.75 -14.16 105.75 -13.07V-12.41H103.13V-12.93Q103.13 -14.11 103.29 -15.1Q103.45 -16.09 103.88 -16.82Q104.31 -17.55 105.12 -17.95Q105.93 -18.36 107.23 -18.36Q108.46 -18.36 109.23 -17.98Q110 -17.59 110.43 -16.86Q110.85 -16.12 111.02 -15.02Q111.19 -13.93 111.19 -12.49V0H108.54V-1.62Q108.42 -1.22 108.1 -0.81Q107.78 -0.4 107.27 -0.12Q106.76 0.16 106.05 0.16ZM106.84 -1.93Q107.48 -1.93 107.93 -2.36Q108.38 -2.78 108.52 -3.2V-9.96Q107.63 -9.58 107.06 -9.25Q106.48 -8.92 106.16 -8.57Q105.83 -8.21 105.7 -7.71Q105.57 -7.22 105.57 -6.47V-4.72Q105.57 -3.24 105.83 -2.59Q106.09 -1.93 106.84 -1.93Z M119.16 3.34V-18.14H121.78V-16.6Q122.15 -17.5 122.87 -17.9Q123.58 -18.3 124.32 -18.3Q125.64 -18.3 126.32 -17.53Q126.99 -16.77 127.22 -15.46Q127.45 -14.15 127.45 -12.5V-5.93Q127.45 -4.2 127.2 -2.81Q126.95 -1.41 126.2 -0.6Q125.45 0.22 123.94 0.22Q123.23 0.22 122.66 -0.21Q122.09 -0.63 121.78 -1.19V3.34ZM123.38 -1.97Q124.25 -1.98 124.53 -2.85Q124.81 -3.71 124.81 -5.53V-12.9Q124.81 -13.87 124.73 -14.6Q124.65 -15.33 124.35 -15.75Q124.06 -16.17 123.42 -16.17Q122.91 -16.17 122.54 -15.93Q122.18 -15.7 121.98 -14.99Q121.78 -14.29 121.78 -12.9V-5.43Q121.78 -3.71 122.09 -2.84Q122.39 -1.97 123.38 -1.97Z"/><path fill="#f4f7ff" d="M135.7 0V-2.52H137.95V0Z M150.54 0.22Q149.21 0.22 148.38 -0.22Q147.56 -0.67 147.12 -1.5Q146.68 -2.33 146.53 -3.5Q146.37 -4.67 146.37 -6.11V-12.13Q146.37 -13.99 146.69 -15.39Q147.01 -16.78 147.92 -17.57Q148.82 -18.36 150.6 -18.36Q151.8 -18.36 152.56 -17.96Q153.32 -17.57 153.73 -16.84Q154.15 -16.11 154.3 -15.08Q154.46 -14.05 154.46 -12.79V-11.38H151.88V-13.08Q151.88 -14.08 151.82 -14.75Q151.75 -15.43 151.47 -15.77Q151.19 -16.12 150.57 -16.12Q149.91 -16.12 149.58 -15.75Q149.25 -15.38 149.13 -14.68Q149.02 -13.98 149.02 -13.02V-5.21Q149.02 -4.15 149.11 -3.43Q149.21 -2.72 149.53 -2.37Q149.85 -2.02 150.49 -2.02Q151.13 -2.02 151.42 -2.39Q151.71 -2.77 151.8 -3.48Q151.88 -4.18 151.88 -5.16V-7H154.46V-5.7Q154.46 -4.37 154.31 -3.28Q154.16 -2.2 153.75 -1.42Q153.34 -0.64 152.56 -0.21Q151.78 0.22 150.54 0.22Z M166.08 0.22Q164.75 0.22 163.92 -0.22Q163.1 -0.67 162.66 -1.5Q162.22 -2.33 162.07 -3.5Q161.91 -4.67 161.91 -6.11V-12.13Q161.91 -13.99 162.23 -15.39Q162.55 -16.78 163.46 -17.57Q164.37 -18.36 166.14 -18.36Q167.34 -18.36 168.1 -17.96Q168.86 -17.57 169.27 -16.84Q169.69 -16.11 169.84 -15.08Q170 -14.05 170 -12.79V-11.38H167.42V-13.08Q167.42 -14.08 167.36 -14.75Q167.29 -15.43 167.01 -15.77Q166.74 -16.12 166.11 -16.12Q165.45 -16.12 165.12 -15.75Q164.79 -15.38 164.67 -14.68Q164.56 -13.98 164.56 -13.02V-5.21Q164.56 -4.15 164.66 -3.43Q164.75 -2.72 165.07 -2.37Q165.39 -2.02 166.03 -2.02Q166.67 -2.02 166.96 -2.39Q167.26 -2.77 167.34 -3.48Q167.42 -4.18 167.42 -5.16V-7H170V-5.7Q170 -4.37 169.85 -3.28Q169.7 -2.2 169.29 -1.42Q168.88 -0.64 168.1 -0.21Q167.32 0.22 166.08 0.22Z"/></g>
+</svg></div><small style="color:var(--mute)"><b style="color:var(--paper)">Yellow</b> · Dark blanks and screens · default<br>paddles + handles #d9ff43, “tap” #d9ff43, rest #f4f7ff</small></div>
+    <div class="logocell" style="background:#2a2d36"><div style="width:100%;max-width:300px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 189.8" role="img" aria-label="paddletap.cc">
+  <title>paddletap.cc</title>
+  <g transform="translate(70.00 -14) scale(2.5)" fill="none" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+  <defs><clipPath id="hc-white"><path d="M-2.2 -9 V2.1 C-2.2 3.5 -2.75 4.3 -2.75 5.9 Q-2.75 7.9 -1.75 7.9 H1.75 Q2.75 7.9 2.75 5.9 C2.75 4.3 2.2 3.5 2.2 2.1 V-9 Z"/></clipPath><clipPath id="hu-white-L"><rect x="-12" y="-32" width="24" height="26.6"/></clipPath><mask id="tm-white-L" maskUnits="userSpaceOnUse" x="-6" y="-8" width="12" height="18"><rect x="-6" y="-8" width="12" height="18" fill="#fff" stroke="none"/><path d="M-2.60 -4.20 L2.60 -6.20 M-2.60 -1.40 L2.60 -3.40 M-2.60 1.40 L2.60 -0.60 M-2.90 4.20 L2.61 2.20 M-3.15 6.60 L2.96 4.60" fill="none" stroke="#000" stroke-width="0.5" stroke-linecap="butt"/></mask><clipPath id="hu-white-R"><rect x="-12" y="-32" width="24" height="26.6"/></clipPath><mask id="tm-white-R" maskUnits="userSpaceOnUse" x="-6" y="-8" width="12" height="18"><rect x="-6" y="-8" width="12" height="18" fill="#fff" stroke="none"/><path d="M-2.60 -4.20 L2.60 -6.20 M-2.60 -1.40 L2.60 -3.40 M-2.60 1.40 L2.60 -0.60 M-2.90 4.20 L2.61 2.20 M-3.15 6.60 L2.96 4.60" fill="none" stroke="#000" stroke-width="0.5" stroke-linecap="butt"/></mask></defs><g transform="translate(16.65 51) rotate(18)"><path fill="#ffffff" stroke="none" d="M-1.4 -5.4 L-2.8 -8.5 L-7.1 -12.4 Q-8 -13.4 -8 -14.6 V-23 Q-8 -28 -3 -28 H3 Q8 -28 8 -23 V-14.6 Q8 -13.4 7.1 -12.4 L2.8 -8.5 L1.4 -5.4 Z"/><g clip-path="url(#hu-white-L)"><path fill="#ffffff" stroke="none" d="M-2.8 -8.5 Q-1.4 -7.4 -1.4 -5.4 V2.1 C-1.4 3.5 -1.95 4.3 -1.95 5.9 Q-1.95 7.1 -0.95 7.1 H0.95 Q1.95 7.1 1.95 5.9 C1.95 4.3 1.4 3.5 1.4 2.1 V-5.4 Q1.4 -7.4 2.8 -8.5 Z"/><path d="M-1.4 -5.4 V2.1 C-1.4 3.5 -1.95 4.3 -1.95 5.9 Q-1.95 7.1 -0.95 7.1 H0.95 Q1.95 7.1 1.95 5.9 C1.95 4.3 1.4 3.5 1.4 2.1 V-5.4 Q1.4 -7.4 2.8 -8.5 L7.1 -12.4 Q8 -13.4 8 -14.6 V-23 Q8 -28 3 -28 H-3 Q-8 -28 -8 -23 V-14.6 Q-8 -13.4 -7.1 -12.4 L-2.8 -8.5 Q-1.4 -7.4 -1.4 -5.4 Z"/></g><path mask="url(#tm-white-L)" fill="#ffffff" stroke="#ffffff" d="M-1.4 -5.4 V2.1 C-1.4 3.5 -1.95 4.3 -1.95 5.9 Q-1.95 7.1 -0.95 7.1 H0.95 Q1.95 7.1 1.95 5.9 C1.95 4.3 1.4 3.5 1.4 2.1 V-5.4"/></g><g transform="translate(47.35 51) rotate(-18)"><path fill="#ffffff" stroke="none" d="M-1.4 -5.4 L-2.8 -8.5 L-7.1 -12.4 Q-8 -13.4 -8 -14.6 V-23 Q-8 -28 -3 -28 H3 Q8 -28 8 -23 V-14.6 Q8 -13.4 7.1 -12.4 L2.8 -8.5 L1.4 -5.4 Z"/><g clip-path="url(#hu-white-R)"><path fill="#ffffff" stroke="none" d="M-2.8 -8.5 Q-1.4 -7.4 -1.4 -5.4 V2.1 C-1.4 3.5 -1.95 4.3 -1.95 5.9 Q-1.95 7.1 -0.95 7.1 H0.95 Q1.95 7.1 1.95 5.9 C1.95 4.3 1.4 3.5 1.4 2.1 V-5.4 Q1.4 -7.4 2.8 -8.5 Z"/><path d="M-1.4 -5.4 V2.1 C-1.4 3.5 -1.95 4.3 -1.95 5.9 Q-1.95 7.1 -0.95 7.1 H0.95 Q1.95 7.1 1.95 5.9 C1.95 4.3 1.4 3.5 1.4 2.1 V-5.4 Q1.4 -7.4 2.8 -8.5 L7.1 -12.4 Q8 -13.4 8 -14.6 V-23 Q8 -28 3 -28 H-3 Q-8 -28 -8 -23 V-14.6 Q-8 -13.4 -7.1 -12.4 L-2.8 -8.5 Q-1.4 -7.4 -1.4 -5.4 Z"/></g><path mask="url(#tm-white-R)" fill="#ffffff" stroke="#ffffff" d="M-1.4 -5.4 V2.1 C-1.4 3.5 -1.95 4.3 -1.95 5.9 Q-1.95 7.1 -0.95 7.1 H0.95 Q1.95 7.1 1.95 5.9 C1.95 4.3 1.4 3.5 1.4 2.1 V-5.4"/></g><path d="M32 20.5 V16.5 M26.5 21.4 L24.1 18.2 M37.5 21.4 L39.9 18.2" stroke-width="0.90" opacity=".55"/>
+</g>
+  <g transform="translate(65.00 180.50)" stroke="none"><path fill="#ffffff" d="M0 3.34V-18.14H2.62V-16.6Q2.99 -17.5 3.71 -17.9Q4.43 -18.3 5.16 -18.3Q6.48 -18.3 7.16 -17.53Q7.84 -16.77 8.07 -15.46Q8.3 -14.15 8.3 -12.5V-5.93Q8.3 -4.2 8.04 -2.81Q7.79 -1.41 7.04 -0.6Q6.29 0.22 4.78 0.22Q4.08 0.22 3.5 -0.21Q2.93 -0.63 2.62 -1.19V3.34ZM4.22 -1.97Q5.09 -1.98 5.37 -2.85Q5.65 -3.71 5.65 -5.53V-12.9Q5.65 -13.87 5.57 -14.6Q5.49 -15.33 5.19 -15.75Q4.9 -16.17 4.26 -16.17Q3.75 -16.17 3.39 -15.93Q3.02 -15.7 2.82 -14.99Q2.62 -14.29 2.62 -12.9V-5.43Q2.62 -3.71 2.93 -2.84Q3.23 -1.97 4.22 -1.97Z M19.02 0.16Q17.34 0.16 16.62 -1.13Q15.89 -2.42 15.88 -4.68V-6.31Q15.88 -7.57 16.29 -8.39Q16.7 -9.2 17.46 -9.74Q18.21 -10.28 19.24 -10.71Q20.27 -11.14 21.49 -11.62V-13.06Q21.49 -14.17 21.42 -14.86Q21.34 -15.54 21.06 -15.86Q20.78 -16.18 20.15 -16.18Q19.53 -16.18 19.22 -15.86Q18.91 -15.54 18.82 -14.85Q18.72 -14.16 18.72 -13.07V-12.41H16.11V-12.93Q16.11 -14.11 16.27 -15.1Q16.42 -16.09 16.85 -16.82Q17.28 -17.55 18.09 -17.95Q18.9 -18.36 20.21 -18.36Q21.43 -18.36 22.2 -17.98Q22.98 -17.59 23.4 -16.86Q23.82 -16.12 23.99 -15.02Q24.16 -13.93 24.16 -12.49V0H21.51V-1.62Q21.39 -1.22 21.07 -0.81Q20.75 -0.4 20.24 -0.12Q19.74 0.16 19.02 0.16ZM19.81 -1.93Q20.45 -1.93 20.9 -2.36Q21.36 -2.78 21.49 -3.2V-9.96Q20.61 -9.58 20.03 -9.25Q19.46 -8.92 19.13 -8.57Q18.81 -8.21 18.67 -7.71Q18.54 -7.22 18.54 -6.47V-4.72Q18.54 -3.24 18.8 -2.59Q19.06 -1.93 19.81 -1.93Z M34.99 0.16Q33.62 0.16 32.95 -0.63Q32.28 -1.41 32.07 -2.76Q31.85 -4.11 31.85 -5.8V-12.77Q31.85 -14.35 32.16 -15.62Q32.47 -16.88 33.23 -17.62Q33.99 -18.36 35.34 -18.36Q36.06 -18.36 36.64 -17.95Q37.21 -17.55 37.51 -16.94V-21.5H40.15V0H37.51V-1.56Q37.15 -0.65 36.49 -0.25Q35.83 0.16 34.99 0.16ZM35.92 -1.97Q36.49 -1.97 36.84 -2.27Q37.2 -2.56 37.36 -3.33Q37.53 -4.09 37.53 -5.45V-12.73Q37.53 -14.4 37.24 -15.28Q36.95 -16.17 35.98 -16.17Q35.08 -16.16 34.79 -15.3Q34.5 -14.45 34.5 -12.67V-5.32Q34.5 -4.29 34.61 -3.54Q34.71 -2.78 35.02 -2.38Q35.32 -1.97 35.92 -1.97Z M51.26 0.16Q49.9 0.16 49.23 -0.63Q48.56 -1.41 48.34 -2.76Q48.13 -4.11 48.13 -5.8V-12.77Q48.13 -14.35 48.44 -15.62Q48.75 -16.88 49.51 -17.62Q50.27 -18.36 51.61 -18.36Q52.34 -18.36 52.91 -17.95Q53.49 -17.55 53.79 -16.94V-21.5H56.43V0H53.79V-1.56Q53.43 -0.65 52.77 -0.25Q52.11 0.16 51.26 0.16ZM52.2 -1.97Q52.76 -1.97 53.12 -2.27Q53.48 -2.56 53.64 -3.33Q53.8 -4.09 53.8 -5.45V-12.73Q53.8 -14.4 53.51 -15.28Q53.22 -16.17 52.26 -16.17Q51.36 -16.16 51.07 -15.3Q50.78 -14.45 50.78 -12.67V-5.32Q50.78 -4.29 50.88 -3.54Q50.99 -2.78 51.29 -2.38Q51.6 -1.97 52.2 -1.97Z M64.69 0V-21.5H67.31V0Z M79.44 0.22Q78.12 0.22 77.31 -0.23Q76.5 -0.68 76.08 -1.51Q75.65 -2.35 75.49 -3.51Q75.34 -4.68 75.34 -6.09V-12.58Q75.34 -13.86 75.54 -14.92Q75.74 -15.97 76.21 -16.74Q76.67 -17.51 77.49 -17.93Q78.31 -18.36 79.54 -18.36Q80.8 -18.36 81.58 -17.93Q82.36 -17.51 82.77 -16.73Q83.18 -15.95 83.33 -14.87Q83.48 -13.79 83.48 -12.48V-8.96H77.99V-5.36Q77.99 -3.71 78.22 -2.84Q78.45 -1.96 79.47 -1.96Q80.14 -1.96 80.43 -2.38Q80.72 -2.79 80.79 -3.55Q80.86 -4.3 80.86 -5.32V-6.81H83.43V-6Q83.43 -4.57 83.31 -3.43Q83.18 -2.29 82.79 -1.47Q82.39 -0.65 81.59 -0.22Q80.78 0.22 79.44 0.22ZM77.98 -10.68H80.86V-12.99Q80.86 -14.04 80.78 -14.76Q80.7 -15.48 80.43 -15.85Q80.16 -16.22 79.54 -16.22Q78.84 -16.22 78.51 -15.79Q78.17 -15.37 78.08 -14.63Q77.98 -13.88 77.98 -12.9Z"/><path fill="#ffffff" d="M94.39 0.11Q93.23 0.11 92.63 -0.17Q92.03 -0.45 91.82 -1.07Q91.61 -1.69 91.61 -2.71V-16.01H89.99V-17.94H91.61V-21.28H94.25V-17.94H96.16V-16.01H94.25V-3Q94.25 -2.55 94.37 -2.33Q94.49 -2.1 94.9 -2.03Q95.32 -1.96 96.19 -1.96V0.11Z M106.05 0.16Q104.37 0.16 103.64 -1.13Q102.92 -2.42 102.91 -4.68V-6.31Q102.91 -7.57 103.32 -8.39Q103.73 -9.2 104.48 -9.74Q105.24 -10.28 106.27 -10.71Q107.29 -11.14 108.52 -11.62V-13.06Q108.52 -14.17 108.44 -14.86Q108.37 -15.54 108.09 -15.86Q107.8 -16.18 107.17 -16.18Q106.56 -16.18 106.25 -15.86Q105.94 -15.54 105.84 -14.85Q105.75 -14.16 105.75 -13.07V-12.41H103.13V-12.93Q103.13 -14.11 103.29 -15.1Q103.45 -16.09 103.88 -16.82Q104.31 -17.55 105.12 -17.95Q105.93 -18.36 107.23 -18.36Q108.46 -18.36 109.23 -17.98Q110 -17.59 110.43 -16.86Q110.85 -16.12 111.02 -15.02Q111.19 -13.93 111.19 -12.49V0H108.54V-1.62Q108.42 -1.22 108.1 -0.81Q107.78 -0.4 107.27 -0.12Q106.76 0.16 106.05 0.16ZM106.84 -1.93Q107.48 -1.93 107.93 -2.36Q108.38 -2.78 108.52 -3.2V-9.96Q107.63 -9.58 107.06 -9.25Q106.48 -8.92 106.16 -8.57Q105.83 -8.21 105.7 -7.71Q105.57 -7.22 105.57 -6.47V-4.72Q105.57 -3.24 105.83 -2.59Q106.09 -1.93 106.84 -1.93Z M119.16 3.34V-18.14H121.78V-16.6Q122.15 -17.5 122.87 -17.9Q123.58 -18.3 124.32 -18.3Q125.64 -18.3 126.32 -17.53Q126.99 -16.77 127.22 -15.46Q127.45 -14.15 127.45 -12.5V-5.93Q127.45 -4.2 127.2 -2.81Q126.95 -1.41 126.2 -0.6Q125.45 0.22 123.94 0.22Q123.23 0.22 122.66 -0.21Q122.09 -0.63 121.78 -1.19V3.34ZM123.38 -1.97Q124.25 -1.98 124.53 -2.85Q124.81 -3.71 124.81 -5.53V-12.9Q124.81 -13.87 124.73 -14.6Q124.65 -15.33 124.35 -15.75Q124.06 -16.17 123.42 -16.17Q122.91 -16.17 122.54 -15.93Q122.18 -15.7 121.98 -14.99Q121.78 -14.29 121.78 -12.9V-5.43Q121.78 -3.71 122.09 -2.84Q122.39 -1.97 123.38 -1.97Z"/><path fill="#ffffff" d="M135.7 0V-2.52H137.95V0Z M150.54 0.22Q149.21 0.22 148.38 -0.22Q147.56 -0.67 147.12 -1.5Q146.68 -2.33 146.53 -3.5Q146.37 -4.67 146.37 -6.11V-12.13Q146.37 -13.99 146.69 -15.39Q147.01 -16.78 147.92 -17.57Q148.82 -18.36 150.6 -18.36Q151.8 -18.36 152.56 -17.96Q153.32 -17.57 153.73 -16.84Q154.15 -16.11 154.3 -15.08Q154.46 -14.05 154.46 -12.79V-11.38H151.88V-13.08Q151.88 -14.08 151.82 -14.75Q151.75 -15.43 151.47 -15.77Q151.19 -16.12 150.57 -16.12Q149.91 -16.12 149.58 -15.75Q149.25 -15.38 149.13 -14.68Q149.02 -13.98 149.02 -13.02V-5.21Q149.02 -4.15 149.11 -3.43Q149.21 -2.72 149.53 -2.37Q149.85 -2.02 150.49 -2.02Q151.13 -2.02 151.42 -2.39Q151.71 -2.77 151.8 -3.48Q151.88 -4.18 151.88 -5.16V-7H154.46V-5.7Q154.46 -4.37 154.31 -3.28Q154.16 -2.2 153.75 -1.42Q153.34 -0.64 152.56 -0.21Q151.78 0.22 150.54 0.22Z M166.08 0.22Q164.75 0.22 163.92 -0.22Q163.1 -0.67 162.66 -1.5Q162.22 -2.33 162.07 -3.5Q161.91 -4.67 161.91 -6.11V-12.13Q161.91 -13.99 162.23 -15.39Q162.55 -16.78 163.46 -17.57Q164.37 -18.36 166.14 -18.36Q167.34 -18.36 168.1 -17.96Q168.86 -17.57 169.27 -16.84Q169.69 -16.11 169.84 -15.08Q170 -14.05 170 -12.79V-11.38H167.42V-13.08Q167.42 -14.08 167.36 -14.75Q167.29 -15.43 167.01 -15.77Q166.74 -16.12 166.11 -16.12Q165.45 -16.12 165.12 -15.75Q164.79 -15.38 164.67 -14.68Q164.56 -13.98 164.56 -13.02V-5.21Q164.56 -4.15 164.66 -3.43Q164.75 -2.72 165.07 -2.37Q165.39 -2.02 166.03 -2.02Q166.67 -2.02 166.96 -2.39Q167.26 -2.77 167.34 -3.48Q167.42 -4.18 167.42 -5.16V-7H170V-5.7Q170 -4.37 169.85 -3.28Q169.7 -2.2 169.29 -1.42Q168.88 -0.64 168.1 -0.21Q167.32 0.22 166.08 0.22Z"/></g>
+</svg></div><small style="color:var(--mute)"><b style="color:var(--paper)">White</b> · Dark or mid-tone blanks, photos<br>all #ffffff</small></div>
+    <div class="logocell" style="background:#e6ebf5"><div style="width:100%;max-width:300px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 189.8" role="img" aria-label="paddletap.cc">
+  <title>paddletap.cc</title>
+  <g transform="translate(70.00 -14) scale(2.5)" fill="none" stroke="#8fa3c2" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+  <defs><clipPath id="hc-bluegrey"><path d="M-2.2 -9 V2.1 C-2.2 3.5 -2.75 4.3 -2.75 5.9 Q-2.75 7.9 -1.75 7.9 H1.75 Q2.75 7.9 2.75 5.9 C2.75 4.3 2.2 3.5 2.2 2.1 V-9 Z"/></clipPath><clipPath id="hu-bluegrey-L"><rect x="-12" y="-32" width="24" height="26.6"/></clipPath><mask id="tm-bluegrey-L" maskUnits="userSpaceOnUse" x="-6" y="-8" width="12" height="18"><rect x="-6" y="-8" width="12" height="18" fill="#fff" stroke="none"/><path d="M-2.60 -4.20 L2.60 -6.20 M-2.60 -1.40 L2.60 -3.40 M-2.60 1.40 L2.60 -0.60 M-2.90 4.20 L2.61 2.20 M-3.15 6.60 L2.96 4.60" fill="none" stroke="#000" stroke-width="0.5" stroke-linecap="butt"/></mask><clipPath id="hu-bluegrey-R"><rect x="-12" y="-32" width="24" height="26.6"/></clipPath><mask id="tm-bluegrey-R" maskUnits="userSpaceOnUse" x="-6" y="-8" width="12" height="18"><rect x="-6" y="-8" width="12" height="18" fill="#fff" stroke="none"/><path d="M-2.60 -4.20 L2.60 -6.20 M-2.60 -1.40 L2.60 -3.40 M-2.60 1.40 L2.60 -0.60 M-2.90 4.20 L2.61 2.20 M-3.15 6.60 L2.96 4.60" fill="none" stroke="#000" stroke-width="0.5" stroke-linecap="butt"/></mask></defs><g transform="translate(16.65 51) rotate(18)"><path fill="#8fa3c2" stroke="none" d="M-1.4 -5.4 L-2.8 -8.5 L-7.1 -12.4 Q-8 -13.4 -8 -14.6 V-23 Q-8 -28 -3 -28 H3 Q8 -28 8 -23 V-14.6 Q8 -13.4 7.1 -12.4 L2.8 -8.5 L1.4 -5.4 Z"/><g clip-path="url(#hu-bluegrey-L)"><path fill="#8fa3c2" stroke="none" d="M-2.8 -8.5 Q-1.4 -7.4 -1.4 -5.4 V2.1 C-1.4 3.5 -1.95 4.3 -1.95 5.9 Q-1.95 7.1 -0.95 7.1 H0.95 Q1.95 7.1 1.95 5.9 C1.95 4.3 1.4 3.5 1.4 2.1 V-5.4 Q1.4 -7.4 2.8 -8.5 Z"/><path d="M-1.4 -5.4 V2.1 C-1.4 3.5 -1.95 4.3 -1.95 5.9 Q-1.95 7.1 -0.95 7.1 H0.95 Q1.95 7.1 1.95 5.9 C1.95 4.3 1.4 3.5 1.4 2.1 V-5.4 Q1.4 -7.4 2.8 -8.5 L7.1 -12.4 Q8 -13.4 8 -14.6 V-23 Q8 -28 3 -28 H-3 Q-8 -28 -8 -23 V-14.6 Q-8 -13.4 -7.1 -12.4 L-2.8 -8.5 Q-1.4 -7.4 -1.4 -5.4 Z"/></g><path mask="url(#tm-bluegrey-L)" fill="#8fa3c2" stroke="#8fa3c2" d="M-1.4 -5.4 V2.1 C-1.4 3.5 -1.95 4.3 -1.95 5.9 Q-1.95 7.1 -0.95 7.1 H0.95 Q1.95 7.1 1.95 5.9 C1.95 4.3 1.4 3.5 1.4 2.1 V-5.4"/></g><g transform="translate(47.35 51) rotate(-18)"><path fill="#8fa3c2" stroke="none" d="M-1.4 -5.4 L-2.8 -8.5 L-7.1 -12.4 Q-8 -13.4 -8 -14.6 V-23 Q-8 -28 -3 -28 H3 Q8 -28 8 -23 V-14.6 Q8 -13.4 7.1 -12.4 L2.8 -8.5 L1.4 -5.4 Z"/><g clip-path="url(#hu-bluegrey-R)"><path fill="#8fa3c2" stroke="none" d="M-2.8 -8.5 Q-1.4 -7.4 -1.4 -5.4 V2.1 C-1.4 3.5 -1.95 4.3 -1.95 5.9 Q-1.95 7.1 -0.95 7.1 H0.95 Q1.95 7.1 1.95 5.9 C1.95 4.3 1.4 3.5 1.4 2.1 V-5.4 Q1.4 -7.4 2.8 -8.5 Z"/><path d="M-1.4 -5.4 V2.1 C-1.4 3.5 -1.95 4.3 -1.95 5.9 Q-1.95 7.1 -0.95 7.1 H0.95 Q1.95 7.1 1.95 5.9 C1.95 4.3 1.4 3.5 1.4 2.1 V-5.4 Q1.4 -7.4 2.8 -8.5 L7.1 -12.4 Q8 -13.4 8 -14.6 V-23 Q8 -28 3 -28 H-3 Q-8 -28 -8 -23 V-14.6 Q-8 -13.4 -7.1 -12.4 L-2.8 -8.5 Q-1.4 -7.4 -1.4 -5.4 Z"/></g><path mask="url(#tm-bluegrey-R)" fill="#8fa3c2" stroke="#8fa3c2" d="M-1.4 -5.4 V2.1 C-1.4 3.5 -1.95 4.3 -1.95 5.9 Q-1.95 7.1 -0.95 7.1 H0.95 Q1.95 7.1 1.95 5.9 C1.95 4.3 1.4 3.5 1.4 2.1 V-5.4"/></g><path d="M32 20.5 V16.5 M26.5 21.4 L24.1 18.2 M37.5 21.4 L39.9 18.2" stroke-width="0.90" opacity=".55"/>
+</g>
+  <g transform="translate(65.00 180.50)" stroke="none" fill="#8fa3c2"><path d="M0 3.34V-18.14H2.62V-16.6Q2.99 -17.5 3.71 -17.9Q4.43 -18.3 5.16 -18.3Q6.48 -18.3 7.16 -17.53Q7.84 -16.77 8.07 -15.46Q8.3 -14.15 8.3 -12.5V-5.93Q8.3 -4.2 8.04 -2.81Q7.79 -1.41 7.04 -0.6Q6.29 0.22 4.78 0.22Q4.08 0.22 3.5 -0.21Q2.93 -0.63 2.62 -1.19V3.34ZM4.22 -1.97Q5.09 -1.98 5.37 -2.85Q5.65 -3.71 5.65 -5.53V-12.9Q5.65 -13.87 5.57 -14.6Q5.49 -15.33 5.19 -15.75Q4.9 -16.17 4.26 -16.17Q3.75 -16.17 3.39 -15.93Q3.02 -15.7 2.82 -14.99Q2.62 -14.29 2.62 -12.9V-5.43Q2.62 -3.71 2.93 -2.84Q3.23 -1.97 4.22 -1.97Z M19.02 0.16Q17.34 0.16 16.62 -1.13Q15.89 -2.42 15.88 -4.68V-6.31Q15.88 -7.57 16.29 -8.39Q16.7 -9.2 17.46 -9.74Q18.21 -10.28 19.24 -10.71Q20.27 -11.14 21.49 -11.62V-13.06Q21.49 -14.17 21.42 -14.86Q21.34 -15.54 21.06 -15.86Q20.78 -16.18 20.15 -16.18Q19.53 -16.18 19.22 -15.86Q18.91 -15.54 18.82 -14.85Q18.72 -14.16 18.72 -13.07V-12.41H16.11V-12.93Q16.11 -14.11 16.27 -15.1Q16.42 -16.09 16.85 -16.82Q17.28 -17.55 18.09 -17.95Q18.9 -18.36 20.21 -18.36Q21.43 -18.36 22.2 -17.98Q22.98 -17.59 23.4 -16.86Q23.82 -16.12 23.99 -15.02Q24.16 -13.93 24.16 -12.49V0H21.51V-1.62Q21.39 -1.22 21.07 -0.81Q20.75 -0.4 20.24 -0.12Q19.74 0.16 19.02 0.16ZM19.81 -1.93Q20.45 -1.93 20.9 -2.36Q21.36 -2.78 21.49 -3.2V-9.96Q20.61 -9.58 20.03 -9.25Q19.46 -8.92 19.13 -8.57Q18.81 -8.21 18.67 -7.71Q18.54 -7.22 18.54 -6.47V-4.72Q18.54 -3.24 18.8 -2.59Q19.06 -1.93 19.81 -1.93Z M34.99 0.16Q33.62 0.16 32.95 -0.63Q32.28 -1.41 32.07 -2.76Q31.85 -4.11 31.85 -5.8V-12.77Q31.85 -14.35 32.16 -15.62Q32.47 -16.88 33.23 -17.62Q33.99 -18.36 35.34 -18.36Q36.06 -18.36 36.64 -17.95Q37.21 -17.55 37.51 -16.94V-21.5H40.15V0H37.51V-1.56Q37.15 -0.65 36.49 -0.25Q35.83 0.16 34.99 0.16ZM35.92 -1.97Q36.49 -1.97 36.84 -2.27Q37.2 -2.56 37.36 -3.33Q37.53 -4.09 37.53 -5.45V-12.73Q37.53 -14.4 37.24 -15.28Q36.95 -16.17 35.98 -16.17Q35.08 -16.16 34.79 -15.3Q34.5 -14.45 34.5 -12.67V-5.32Q34.5 -4.29 34.61 -3.54Q34.71 -2.78 35.02 -2.38Q35.32 -1.97 35.92 -1.97Z M51.26 0.16Q49.9 0.16 49.23 -0.63Q48.56 -1.41 48.34 -2.76Q48.13 -4.11 48.13 -5.8V-12.77Q48.13 -14.35 48.44 -15.62Q48.75 -16.88 49.51 -17.62Q50.27 -18.36 51.61 -18.36Q52.34 -18.36 52.91 -17.95Q53.49 -17.55 53.79 -16.94V-21.5H56.43V0H53.79V-1.56Q53.43 -0.65 52.77 -0.25Q52.11 0.16 51.26 0.16ZM52.2 -1.97Q52.76 -1.97 53.12 -2.27Q53.48 -2.56 53.64 -3.33Q53.8 -4.09 53.8 -5.45V-12.73Q53.8 -14.4 53.51 -15.28Q53.22 -16.17 52.26 -16.17Q51.36 -16.16 51.07 -15.3Q50.78 -14.45 50.78 -12.67V-5.32Q50.78 -4.29 50.88 -3.54Q50.99 -2.78 51.29 -2.38Q51.6 -1.97 52.2 -1.97Z M64.69 0V-21.5H67.31V0Z M79.44 0.22Q78.12 0.22 77.31 -0.23Q76.5 -0.68 76.08 -1.51Q75.65 -2.35 75.49 -3.51Q75.34 -4.68 75.34 -6.09V-12.58Q75.34 -13.86 75.54 -14.92Q75.74 -15.97 76.21 -16.74Q76.67 -17.51 77.49 -17.93Q78.31 -18.36 79.54 -18.36Q80.8 -18.36 81.58 -17.93Q82.36 -17.51 82.77 -16.73Q83.18 -15.95 83.33 -14.87Q83.48 -13.79 83.48 -12.48V-8.96H77.99V-5.36Q77.99 -3.71 78.22 -2.84Q78.45 -1.96 79.47 -1.96Q80.14 -1.96 80.43 -2.38Q80.72 -2.79 80.79 -3.55Q80.86 -4.3 80.86 -5.32V-6.81H83.43V-6Q83.43 -4.57 83.31 -3.43Q83.18 -2.29 82.79 -1.47Q82.39 -0.65 81.59 -0.22Q80.78 0.22 79.44 0.22ZM77.98 -10.68H80.86V-12.99Q80.86 -14.04 80.78 -14.76Q80.7 -15.48 80.43 -15.85Q80.16 -16.22 79.54 -16.22Q78.84 -16.22 78.51 -15.79Q78.17 -15.37 78.08 -14.63Q77.98 -13.88 77.98 -12.9Z M94.39 0.11Q93.23 0.11 92.63 -0.17Q92.03 -0.45 91.82 -1.07Q91.61 -1.69 91.61 -2.71V-16.01H89.99V-17.94H91.61V-21.28H94.25V-17.94H96.16V-16.01H94.25V-3Q94.25 -2.55 94.37 -2.33Q94.49 -2.1 94.9 -2.03Q95.32 -1.96 96.19 -1.96V0.11Z M106.05 0.16Q104.37 0.16 103.64 -1.13Q102.92 -2.42 102.91 -4.68V-6.31Q102.91 -7.57 103.32 -8.39Q103.73 -9.2 104.48 -9.74Q105.24 -10.28 106.27 -10.71Q107.29 -11.14 108.52 -11.62V-13.06Q108.52 -14.17 108.44 -14.86Q108.37 -15.54 108.09 -15.86Q107.8 -16.18 107.17 -16.18Q106.56 -16.18 106.25 -15.86Q105.94 -15.54 105.84 -14.85Q105.75 -14.16 105.75 -13.07V-12.41H103.13V-12.93Q103.13 -14.11 103.29 -15.1Q103.45 -16.09 103.88 -16.82Q104.31 -17.55 105.12 -17.95Q105.93 -18.36 107.23 -18.36Q108.46 -18.36 109.23 -17.98Q110 -17.59 110.43 -16.86Q110.85 -16.12 111.02 -15.02Q111.19 -13.93 111.19 -12.49V0H108.54V-1.62Q108.42 -1.22 108.1 -0.81Q107.78 -0.4 107.27 -0.12Q106.76 0.16 106.05 0.16ZM106.84 -1.93Q107.48 -1.93 107.93 -2.36Q108.38 -2.78 108.52 -3.2V-9.96Q107.63 -9.58 107.06 -9.25Q106.48 -8.92 106.16 -8.57Q105.83 -8.21 105.7 -7.71Q105.57 -7.22 105.57 -6.47V-4.72Q105.57 -3.24 105.83 -2.59Q106.09 -1.93 106.84 -1.93Z M119.16 3.34V-18.14H121.78V-16.6Q122.15 -17.5 122.87 -17.9Q123.58 -18.3 124.32 -18.3Q125.64 -18.3 126.32 -17.53Q126.99 -16.77 127.22 -15.46Q127.45 -14.15 127.45 -12.5V-5.93Q127.45 -4.2 127.2 -2.81Q126.95 -1.41 126.2 -0.6Q125.45 0.22 123.94 0.22Q123.23 0.22 122.66 -0.21Q122.09 -0.63 121.78 -1.19V3.34ZM123.38 -1.97Q124.25 -1.98 124.53 -2.85Q124.81 -3.71 124.81 -5.53V-12.9Q124.81 -13.87 124.73 -14.6Q124.65 -15.33 124.35 -15.75Q124.06 -16.17 123.42 -16.17Q122.91 -16.17 122.54 -15.93Q122.18 -15.7 121.98 -14.99Q121.78 -14.29 121.78 -12.9V-5.43Q121.78 -3.71 122.09 -2.84Q122.39 -1.97 123.38 -1.97Z M135.7 0V-2.52H137.95V0Z M150.54 0.22Q149.21 0.22 148.38 -0.22Q147.56 -0.67 147.12 -1.5Q146.68 -2.33 146.53 -3.5Q146.37 -4.67 146.37 -6.11V-12.13Q146.37 -13.99 146.69 -15.39Q147.01 -16.78 147.92 -17.57Q148.82 -18.36 150.6 -18.36Q151.8 -18.36 152.56 -17.96Q153.32 -17.57 153.73 -16.84Q154.15 -16.11 154.3 -15.08Q154.46 -14.05 154.46 -12.79V-11.38H151.88V-13.08Q151.88 -14.08 151.82 -14.75Q151.75 -15.43 151.47 -15.77Q151.19 -16.12 150.57 -16.12Q149.91 -16.12 149.58 -15.75Q149.25 -15.38 149.13 -14.68Q149.02 -13.98 149.02 -13.02V-5.21Q149.02 -4.15 149.11 -3.43Q149.21 -2.72 149.53 -2.37Q149.85 -2.02 150.49 -2.02Q151.13 -2.02 151.42 -2.39Q151.71 -2.77 151.8 -3.48Q151.88 -4.18 151.88 -5.16V-7H154.46V-5.7Q154.46 -4.37 154.31 -3.28Q154.16 -2.2 153.75 -1.42Q153.34 -0.64 152.56 -0.21Q151.78 0.22 150.54 0.22Z M166.08 0.22Q164.75 0.22 163.92 -0.22Q163.1 -0.67 162.66 -1.5Q162.22 -2.33 162.07 -3.5Q161.91 -4.67 161.91 -6.11V-12.13Q161.91 -13.99 162.23 -15.39Q162.55 -16.78 163.46 -17.57Q164.37 -18.36 166.14 -18.36Q167.34 -18.36 168.1 -17.96Q168.86 -17.57 169.27 -16.84Q169.69 -16.11 169.84 -15.08Q170 -14.05 170 -12.79V-11.38H167.42V-13.08Q167.42 -14.08 167.36 -14.75Q167.29 -15.43 167.01 -15.77Q166.74 -16.12 166.11 -16.12Q165.45 -16.12 165.12 -15.75Q164.79 -15.38 164.67 -14.68Q164.56 -13.98 164.56 -13.02V-5.21Q164.56 -4.15 164.66 -3.43Q164.75 -2.72 165.07 -2.37Q165.39 -2.02 166.03 -2.02Q166.67 -2.02 166.96 -2.39Q167.26 -2.77 167.34 -3.48Q167.42 -4.18 167.42 -5.16V-7H170V-5.7Q170 -4.37 169.85 -3.28Q169.7 -2.2 169.29 -1.42Q168.88 -0.64 168.1 -0.21Q167.32 0.22 166.08 0.22Z"/></g>
+</svg></div><small style="color:#3b4660"><b style="color:#0a0f1f">Blue-grey</b> · Light blanks (white, sand, light gray)<br>all #8fa3c2</small></div>
+  </div>
+  <p class="note">Files: <code>logo-stacked-antonio500-yellow.svg</code>, <code>logo-stacked-antonio500-white.svg</code>, <code>logo-stacked-antonio500-bluegrey.svg</code> (300 wide, wordmark outlined, so no font is needed to display them). The tape lines are real cut-outs: put the logo on a gray hat and the lines are hat-colored. The site header uses the paddles of the yellow version with the wordmark set in live Antonio. Tap rays are the paddle color at 55% opacity.</p>
+
+  <h3>Wordmark</h3>
+  <div class="card"><div class="wordmark">paddle<b>tap</b><i>.cc</i></div></div>
+  <p class="note">Antonio 500, lowercase, wide tracking (.07em in the header; the stacked logo sets it about 30% wider than the paddles). “paddle” and “.cc” paper white, “tap” ball yellow. One word, no spaces. Antonio is open-license (OFL), so it is safe on the site, on merch and in the logo. In running text write “Paddle Tap” (two words, capitalized) for the brand and <code>paddletap.cc</code> for the address.</p>
+
+  <h3>Rules</h3>
+  <div class="grid g2">
+    <div class="do"><b>Do</b><ul><li>Keep clear space of at least one paddle-head width on every side</li><li>Use the yellow logo on the dark site background by default; white on mid-tone or photo backgrounds</li><li>Keep it at 20px or larger; below that, use the favicon</li></ul></div>
+    <div class="dont"><b>Don't</b><ul><li>Recolor outside the three colorways</li><li>Outline, stretch, rotate or add shadows</li><li>Put the yellow or white logo on a light background; use blue-grey on light blanks</li></ul></div>
+  </div>
+</section>
+
+<!-- ============ COLOR ============ -->
+<section class="sec" id="color">
+  <h2>Color</h2>
+  <p class="lead">Night-court dark, one loud yellow-green (the ball), and cool blue-greys for everything else. The yellow is for what you can tap, so don't spend it on decoration.</p>
+
+  <h3>Core palette</h3>
+  <div class="grid g4">
+    <div class="sw"><div class="chip" style="background:#0a0f1f;color:#f4f7ff">Ink</div><div class="meta"><b>--ink</b><span class="mono">#0a0f1f</span><br>Page background, text on yellow</div></div>
+    <div class="sw"><div class="chip" style="background:#121a33;color:#f4f7ff">Ink 2</div><div class="meta"><b>--ink2</b><span class="mono">#121a33</span><br>Raised surfaces</div></div>
+    <div class="sw"><div class="chip" style="background:#f4f7ff;color:#0a0f1f">Paper</div><div class="meta"><b>--paper</b><span class="mono">#f4f7ff</span><br>Headlines, primary text</div></div>
+    <div class="sw"><div class="chip" style="background:#a3afd0;color:#0a0f1f">Mute</div><div class="meta"><b>--mute</b><span class="mono">#a3afd0</span><br>Secondary text and captions</div></div>
+    <div class="sw"><div class="chip" style="background:#d9ff43;color:#0a0f1f">Ball</div><div class="meta"><b>--ball</b><span class="mono">#d9ff43</span><br>Brand accent: buttons, eyebrows, “tap”, glow rings</div></div>
+    <div class="sw"><div class="chip" style="background:#8fa3c2;color:#0a0f1f">Steel</div><div class="meta"><b>--steel</b><span class="mono">#8fa3c2</span><br>Logo tape, paddle faces, secondary graphics, and the nav menu links</div></div>
+    <div class="sw"><div class="chip" style="background:#5eead4;color:#0a0f1f">Teal</div><div class="meta"><b>--teal</b><span class="mono">#5eead4</span><br>URL / code text, PBAR ramp start, cool highlights</div></div>
+  </div>
+
+  <h3>Translucent</h3>
+  <div class="grid g3">
+    <div class="sw"><div class="chip" style="background:linear-gradient(135deg,#17224a,#0a0f1f);"><span style="font:700 .9rem var(--body);background:rgba(10,15,34,.66);padding:.5em .8em;border-radius:12px;border:1px solid rgba(255,255,255,.14)">glass</span></div><div class="meta"><b>--glass</b><span class="mono">rgba(10,15,34,.66)</span><br>Panels and pills, always with backdrop blur</div></div>
+    <div class="sw"><div class="chip" style="background:#0a0f1f"><span style="display:block;width:100%;border-top:1px solid rgba(255,255,255,.14)"></span></div><div class="meta"><b>--line</b><span class="mono">rgba(255,255,255,.14)</span><br>1px borders on everything</div></div>
+    <div class="sw"><div class="chip" style="background:#0a0f1f"><span style="font:700 .9rem var(--body);background:rgba(255,255,255,.05);padding:.5em .8em;border-radius:99px;border:1px solid rgba(255,255,255,.14)">fill</span></div><div class="meta"><b>Soft fill</b><span class="mono">rgba(255,255,255,.05–.12)</span><br>Chips, ghost buttons, hover states</div></div>
+  </div>
+
+  <h3>Background</h3>
+  <div class="card" style="background:radial-gradient(120% 90% at 70% 0%,#17224a 0%,#0a0f1f 60%);height:120px;display:flex;align-items:flex-end"><span class="mono" style="color:var(--mute)">radial-gradient(120% 90% at 70% 0%, #17224a 0%, var(--ink) 60%) fixed</span></div>
+
+  <h3>Contrast (on --ink)</h3>
+  <div class="tbl"><table>
+    <tr><th>Pair</th><th>Ratio</th><th>Use</th></tr>
+    <tr><td>Paper on Ink</td><td><b>17.8 : 1</b></td><td>Headlines, body</td></tr>
+    <tr><td>Ball on Ink</td><td><b>16.7 : 1</b></td><td>Accent text, eyebrows</td></tr>
+    <tr><td>Ink on Ball</td><td><b>16.7 : 1</b></td><td>Primary button label</td></tr>
+    <tr><td>Mute on Ink</td><td><b>8.7 : 1</b></td><td>Secondary text (7.9 : 1 on Ink 2)</td></tr>
+    <tr><td>Teal on Ink</td><td><b>12.9 : 1</b></td><td>URLs and code</td></tr>
+    <tr><td>Steel on Ink</td><td><b>7.4 : 1</b></td><td>Secondary graphics</td></tr>
+  </table></div>
+  <p class="note">Everything on the dark background clears WCAG AA for body text. Never put Ball text on a light background.</p>
+
+  <h3>Scene colors (three.js)</h3>
+  <div class="grid g4">
+    <div class="sw"><div class="chip" style="background:#1f56b8;color:#fff">Court</div><div class="meta"><b>Playing area</b><span class="mono">#1f56b8</span> · kitchen <span class="mono">#17458f</span></div></div>
+    <div class="sw"><div class="chip" style="background:#14503c;color:#fff">Apron</div><div class="meta"><b>Outer court</b><span class="mono">#14503c</span></div></div>
+    <div class="sw"><div class="chip" style="background:#0b1226;color:#fff">Ground</div><div class="meta"><b>Floor / grid</b><span class="mono">#0b1226</span> · grid <span class="mono">#24366e / #131d40</span></div></div>
+    <div class="sw"><div class="chip" style="background:#5eead4;color:#0a0f1f">PBAR low</div><div class="meta"><b>PBAR ramp</b><span class="mono">#5eead4 → #d9ff43</span> across 2.0 to 8.0</div></div>
+    <div class="sw"><div class="chip" style="background:#131c40;color:#fff">Bases</div><div class="meta"><b>Prop plinths</b><span class="mono">#131c40</span> · metal <span class="mono">#1b2347</span> · edge <span class="mono">#0c1330</span></div></div>
+    <div class="sw"><div class="chip" style="background:linear-gradient(90deg,#ff6fb1 25%,#5eead4 25% 50%,#a78bfa 50% 75%,#ffc83a 75%);color:#0a0f1f">Players</div><div class="meta"><b>Player figures</b><span class="mono">#ff6fb1 #5eead4 #a78bfa #ffc83a</span> (also the bracket dots)</div></div>
+    <div class="sw"><div class="chip" style="background:#16224a;color:#fff">Boards</div><div class="meta"><b>Sign / board fills</b><span class="mono">#16224a → #0b1330</span>, 8px Ball border</div></div>
+  </div>
+
+  <h3>White-label club themes</h3>
+  <p class="lead" style="margin-bottom:14px">The court re-dresses itself when someone types a club name. Each theme is four values: <code>play</code>, <code>kitchen</code>, <code>outer</code>, <code>accent</code>. The accent drives the sign border and the bulbs.</p>
+  <div class="grid g4">
+    <div class="card"><div class="club-sw"><i style="background:linear-gradient(135deg,#1f56b8 0 50%,#d9ff43 50% 100%)"></i></div><p class="note" style="margin:10px 0 0"><b style="color:var(--paper)">classic</b> (default)<br>#1f56b8 · #17458f · #14503c · #d9ff43</p></div>
+    <div class="card"><div class="club-sw"><i style="background:linear-gradient(135deg,#1b6b4b 0 50%,#e9d58a 50% 100%)"></i></div><p class="note" style="margin:10px 0 0"><b style="color:var(--paper)">evergreen</b><br>#1b6b4b · #145a3d · #0f3a2a · #e9d58a</p></div>
+    <div class="card"><div class="club-sw"><i style="background:linear-gradient(135deg,#b4532f 0 50%,#ffffff 50% 100%)"></i></div><p class="note" style="margin:10px 0 0"><b style="color:var(--paper)">clay</b><br>#b4532f · #9c4426 · #6e2f1a · #ffffff</p></div>
+    <div class="card"><div class="club-sw"><i style="background:linear-gradient(135deg,#3a43a8 0 50%,#ff6fb1 50% 100%)"></i></div><p class="note" style="margin:10px 0 0"><b style="color:var(--paper)">midnight</b><br>#3a43a8 · #2d3590 · #171a4a · #ff6fb1</p></div>
+    <div class="card"><div class="club-sw"><i style="background:linear-gradient(135deg,#0f8aa0 0 50%,#ffd23f 50% 100%)"></i></div><p class="note" style="margin:10px 0 0"><b style="color:var(--paper)">citrus</b><br>#0f8aa0 · #0c7487 · #085060 · #ffd23f</p></div>
+  </div>
+  <p class="note">The swatch picker shows <code>play</code> on one half and <code>accent</code> on the other. New themes must keep text on the sign readable: white on <code>outer → play</code> gradient, accent only for borders and small caps.</p>
+</section>
+
+<!-- ============ TYPE ============ -->
+<section class="sec" id="type">
+  <h2>Type</h2>
+  <p class="lead">Two families. Antonio is a condensed display face with the same DNA as Impact, and it is the voice of the logo and headlines. Instrument Sans stays out of its way for everything you read.</p>
+  <div class="grid g2">
+    <div class="card"><div class="spec-d" style="font-size:3.4rem;line-height:1">Aa</div><p class="note" style="margin:10px 0 0"><b style="color:var(--paper)">Antonio</b> · 700 headlines, 500 wordmark<br>Display: headlines, wordmark, numbers on props, canvas labels. Self-hosted (<code>fonts/antonio-500.woff2</code>, <code>antonio-700.woff2</code>). <code>--display</code></p></div>
+    <div class="card"><div style="font:600 3.4rem/1 var(--body)">Aa</div><p class="note" style="margin:10px 0 0"><b style="color:var(--paper)">Instrument Sans</b> · 400 500 600 700<br>Body, UI, buttons, eyebrows. <code>--body</code></p></div>
+  </div>
+  <p class="note">Load: Antonio through two <code>@font-face</code> rules pointing at the woff2 files (with <code>&lt;link rel="preload"&gt;</code>), Instrument Sans from <code>family=Instrument+Sans:wght@400;500;600;700&amp;display=swap</code>. Canvas textures in the 3D scene use <code>"Antonio","Instrument Sans",system-ui,sans-serif</code> and are redrawn once <code>document.fonts.load()</code> resolves, so signs never flash a fallback. Weights 600 and 800 snap to 700.</p>
+
+  <h3>Scale</h3>
+  <div>
+    <div class="spec-row"><div class="k"><b>H1 · hero</b>Antonio 700 · 1 · .01em<br>clamp(2.9rem, 6.3vw, 4.5rem)<br>mobile: clamp(2.6rem, 12.5vw, 3.5rem)</div><div class="spec-d" style="font-size:clamp(2.9rem,6.3vw,4.5rem);line-height:1">Tap paddles. Then <span style="color:var(--ball)">tap in.</span></div></div>
+    <div class="spec-row"><div class="k"><b>H2 · section</b>Antonio 700 · 1 · .01em<br>clamp(2.4rem, 5vw, 3.4rem)<br>mobile: clamp(2.1rem, 9.6vw, 2.8rem)</div><div class="spec-d" style="font-size:clamp(2.4rem,5vw,3.4rem);line-height:1">A rating that never <span style="color:var(--ball)">punishes a win.</span></div></div>
+    <div class="spec-row"><div class="k"><b>Body</b>Instrument Sans 400<br>1.03rem · 1.5<br>mobile .95rem · colour #d3dbf3</div><div style="font-size:1.03rem;max-width:520px;color:#d3dbf3">Run a moneyball scramble from your phone. Fresh partners every round, no repeats, and the players enter their own scores.</div></div>
+    <div class="spec-row"><div class="k"><b>Eyebrow</b>700 · .72rem · .17em<br>UPPERCASE · Ball</div><div><p class="eyebrow" style="margin:0"><span>03</span>PBAR · Pickleball Athlete Rating</p></div></div>
+    <div class="spec-row"><div class="k"><b>Button</b>700 · .98rem<br>small: .88rem</div><div><span class="btn primary">Find your PBAR <span class="ar">→</span></span></div></div>
+    <div class="spec-row"><div class="k"><b>Chip / caption</b>600 · .78rem<br>hint .82rem · mute</div><div><ul class="chips"><li>Win never lowers</li><li>Free for everyone</li></ul></div></div>
+    <div class="spec-row"><div class="k"><b>Mono</b>ui-monospace · 600 · .9rem<br>teal · URLs only</div><div class="mono" style="color:var(--teal);font-size:.95rem;font-weight:600">club.paddletap.cc/<span style="color:var(--paper)">yourclub</span></div></div>
+  </div>
+  <p class="note">Rules: sentence case for headlines, ending with a full stop. One word of each headline can be Ball yellow, and it should be the verb or the payoff. Eyebrows are the only uppercase text besides badges. Display text is Antonio 700 (500 for the wordmark only); don't go lighter, because thin strokes disappear on the dark background and in the 3D scene.</p>
+</section>
+
+<!-- ============ VOICE ============ -->
+<section class="sec" id="voice">
+  <h2>Voice</h2>
+  <p class="lead">A friendly playing partner who has a good sense of humor and keeps it short. Pickleball vocabulary is welcome (dink, kitchen, tap in), but the page should read fine to someone who has never played.</p>
+  <div class="grid g2">
+    <div class="do"><b>Sounds like</b><ul><li>Short, active, second person (“Log tonight's games”)</li><li>Two-beat headlines: a setup and a payoff (“Show up. Get shuffled. Get paid.”)</li><li>Specific nouns over adjectives</li><li>One joke at a time (“aggressive tappers”)</li></ul></div>
+    <div class="dont"><b>Doesn't sound like</b><ul><li>Corporate (“leverage”, “seamless”, “solutions”)</li><li>Hype or claims we can't back up</li><li>Exclamation marks</li><li>Dates or promises for unreleased things</li></ul></div>
+  </div>
+
+  <h3>Core lines</h3>
+  <div class="tbl"><table>
+    <tr><th>Where</th><th>Line</th></tr>
+    <tr><td>Hero</td><td><b>Tap paddles. Then tap in.</b> · Pickleball, after the last point</td></tr>
+    <tr><td>Dink Daily</td><td>Remember the good dinks. · <b>Log tonight's games</b></td></tr>
+    <tr><td>Scramble</td><td>Show up. Get shuffled. Get paid. · <b>Shuffle the courts</b> / Join an event</td></tr>
+    <tr><td>PBAR</td><td>A rating that never punishes a win. · <b>Find your PBAR</b> / Challenge a friend</td></tr>
+    <tr><td>Game analysis</td><td>Upload a game. Get your shots back. · <b>Get notified</b></td></tr>
+    <tr><td>For clubs</td><td>Your club's name on the court. · <b>Book a club demo</b> / Claim your club's name</td></tr>
+    <tr><td>Shop</td><td>Gear for aggressive tappers. · <b>Get first dibs</b></td></tr>
+    <tr><td>Final</td><td>Paddles up. You're serving. · Pick a door. Three taps and you're on the court.</td></tr>
+  </table></div>
+
+  <h3>Button copy</h3>
+  <ul class="note" style="padding-left:1.1em">
+    <li>Start with a verb, three words or fewer where possible: <i>Find your PBAR</i>, <i>Get notified</i>.</li>
+    <li>Primary buttons commit (“Book a club demo”); ghost buttons offer the softer path (“Tell us what you'd want”).</li>
+    <li>Arrow (→) on buttons that leave the page or start a flow; no arrow on in-page actions.</li>
+    <li>Unreleased things say <b>coming soon</b> and ask for an email, not a date.</li>
+  </ul>
+  <p class="note">The CTA idea bank at the top of <code>index.html</code> has more drafts for swapping in.</p>
+
+  <h3>Naming</h3>
+  <ul class="note" style="padding-left:1.1em">
+    <li><b>Paddle Tap</b> = the brand; <b>paddletap.cc</b> = the domain; <b>Dink Daily</b>, <b>Scramble</b>, <b>PBAR</b> (Pickleball Athlete Rating) are products.</li>
+    <li>Subdomains: <code>dinkdaily.paddletap.cc</code>, <code>scramble.paddletap.cc</code>; clubs live at <code>club.paddletap.cc/clubname</code> (lowercase letters and digits, max 20 characters).</li>
+    <li>PBAR is always uppercase.</li>
+  </ul>
+</section>
+
+<!-- ============ COMPONENTS ============ -->
+<section class="sec" id="components">
+  <h2>Components</h2>
+  <p class="lead">These are rendered with the same CSS as the live site.</p>
+
+  <h3>Buttons</h3>
+  <div class="stage"><div class="row">
+    <a class="btn primary" href="#components">Primary <span class="ar">→</span></a>
+    <a class="btn ghost" href="#components">Ghost</a>
+    <a class="btn primary sm" href="#components">Small</a>
+  </div></div>
+  <p class="note">Pill-shaped (999px radius). Primary is Ball with an Ink label and a soft yellow glow; it lifts 2px on hover and the arrow slides 4px. Ghost is a 1.5px <code>--line</code> border over a 5% white fill. Focus ring: 2px Ball, 3px offset.</p>
+
+  <h3>Text panel</h3>
+  <div class="stage"><div class="panel">
+    <p class="eyebrow"><span>06</span>Pro shop · Coming soon</p>
+    <h2>Gear for <em>aggressive tappers.</em></h2>
+    <p>Hats, tees and shorts for the court, plus paddle gear made for people who tap a little too hard.</p>
+    <ul class="chips" style="margin-bottom:16px"><li>Hats</li><li>Tees</li><li>Shorts</li><li>Edge guards</li></ul>
+    <div class="row"><a class="btn primary" href="#components">Get first dibs <span class="ar">→</span></a><a class="btn ghost" href="#components">Suggest an item</a></div>
+  </div></div>
+  <p class="note">Every section is one panel: eyebrow (number · name), H2 with one yellow phrase, one short paragraph, optional chips, one primary and at most one ghost button. Max width 490px; glass fill, 1px line border, 26px radius, 16px backdrop blur. On phones it docks to the bottom and can collapse to a headline bar (“Explore the court”).</p>
+
+  <h3>Nav pill and badges</h3>
+  <div class="stage"><div class="pill-nav"><a>Dink Daily</a><a>Scramble</a><a class="on">PBAR</a><a class="soon">Analyze</a><a>For clubs</a><a class="soon">Shop</a></div>
+  <p class="hint" style="margin-top:18px">Tap a glowing thing to zoom in. Tap anywhere else to zoom out.</p></div>
+  <p class="note">Links are Steel; hover goes to Paper, and the active link flips to a Paper pill with Ink text. Unreleased stops are dimmed to 72% with a Ball “soon” badge (hidden below 900px, where the nav scrolls sideways). The hint dot pulses with the same 1.8s ping as the glow rings.</p>
+
+  <h3>Form field and swatches</h3>
+  <div class="stage" style="display:grid;gap:16px;max-width:520px"><label class="field"><span>Try your club's name</span><input value="Lakeside Pickleball Club" aria-label="Club name"></label>
+  <div class="club-sw"><i style="background:linear-gradient(135deg,#1b6b4b 0 50%,#e9d58a 50% 100%)" class="on"></i><i style="background:linear-gradient(135deg,#b4532f 0 50%,#fff 50% 100%)"></i><i style="background:linear-gradient(135deg,#3a43a8 0 50%,#ff6fb1 50% 100%)"></i><i style="background:linear-gradient(135deg,#0f8aa0 0 50%,#ffd23f 50% 100%)"></i></div></div>
+
+  <h3>Radius, borders, shadow</h3>
+  <div class="radius-demo">
+    <div style="border-radius:999px">pill<br>999</div><div style="border-radius:26px">panel<br>26</div><div style="border-radius:22px">card<br>22</div><div style="border-radius:14px">field<br>14</div>
+  </div>
+  <p class="note">Borders are always 1px (<code>--line</code>) or 1.5px on buttons and fields. Panel shadow: <code>0 30px 80px -30px rgba(0,0,0,.7)</code>. Primary glow: <code>0 8px 30px -8px rgba(217,255,67,.55)</code>.</p>
+</section>
+
+<!-- ============ LAYOUT ============ -->
+<section class="sec" id="layout">
+  <h2>Layout</h2>
+  <p class="lead">The page is one fixed 3D canvas with full-height sections scrolling over it. Text lives in panels; everything else is the scene.</p>
+  <div class="tbl"><table>
+    <tr><th>Rule</th><th>Value</th></tr>
+    <tr><td>Sections (“stops”)</td><td><code>min-height:100svh</code>, <code>scroll-snap-align:start</code>, panel left-aligned on desktop, docked bottom on phones. The stop itself ignores pointer events so the canvas stays tappable; only the panel takes them.</td></tr>
+    <tr><td>Side padding</td><td><code>clamp(18px, 5vw, 72px)</code> (12px on phones)</td></tr>
+    <tr><td>Top padding</td><td>104px desktop, 120px phones, so content clears the fixed header and nav</td></tr>
+    <tr><td>Breakpoints</td><td><b>900px</b> nav becomes a scrolling second row, side rail hides · <b>760px</b> phone layout (panel docks, camera pulls back 1.22×, fov 60) · <b>520px</b> tighter nav links</td></tr>
+    <tr><td>Z-order</td><td>canvas 0 · stops 2 · dinks counter 15 · header and rail 20 · back pill 25 · toast 40</td></tr>
+    <tr><td>Header</td><td>Fixed; logo left, nav pill, one primary “Get on court” button. “Back to the court” pill appears under it after the first stop.</td></tr>
+    <tr><td>Safe areas</td><td>Use <code>env(safe-area-inset-*)</code> for anything pinned to the top or bottom</td></tr>
+  </table></div>
+</section>
+
+<!-- ============ MOTION ============ -->
+<section class="sec" id="motion">
+  <h2>Motion</h2>
+  <div class="tbl"><table>
+    <tr><th>What</th><th>How</th></tr>
+    <tr><td>Camera flights</td><td>Straight blend between the two stop poses, <b>cubic ease-in-out</b>, 1.0s plus 0.12s per stop crossed (max 1.7s). Never follow scroll through the stops in between. Manual scrolling cancels a flight.</td></tr>
+    <tr><td>Scroll</td><td>Between stops the camera follows a Catmull-Rom path, damped (<code>exp(-dt·3.4)</code>)</td></tr>
+    <tr><td>Panels</td><td>Fade and rise 22px, 0.6s, <code>cubic-bezier(.2,.8,.2,1)</code>, as the stop becomes active</td></tr>
+    <tr><td>Buttons</td><td>0.18s; lift -2px on hover, press scale .97, arrow +4px</td></tr>
+    <tr><td>Glow rings and hints</td><td>Ring: 1.05× scale pulse with opacity .45–.75 at 2.2 rad/s. Hint dot: 1.8s ping</td></tr>
+    <tr><td>Hover on props</td><td>Scale to 1.06× (ease 0.15 per frame) with a pointer cursor</td></tr>
+    <tr><td>Ambient</td><td>Ball dink rally, players shuffling, bracket loop (9.5s), PBAR marker climbing, analysis screen trail. Keep ambient motion slow and looping.</td></tr>
+    <tr><td>Reduced motion</td><td>Respect <code>prefers-reduced-motion</code>: no smooth scroll, camera snaps, no idle sway or parallax</td></tr>
+  </table></div>
+</section>
+
+<!-- ============ 3D SCENE ============ -->
+<section class="sec" id="scene">
+  <h2>The 3D scene</h2>
+  <p class="lead">Each product is a prop standing around the court. One prop, one stop, one camera pose.</p>
+
+  <h3>Stops</h3>
+  <div class="tbl"><table>
+    <tr><th>#</th><th>Stop</th><th>Prop</th><th>Where</th></tr>
+    <tr><td>0</td><td>Home</td><td>Court, ball, four players</td><td>Origin; camera high and right of center</td></tr>
+    <tr><td>1</td><td>Dink Daily</td><td>Journal and cards</td><td>Left of court</td></tr>
+    <tr><td>2</td><td>Scramble</td><td>Tournament bracket</td><td>Right, x ≈ 8</td></tr>
+    <tr><td>3</td><td>PBAR</td><td>Rating ladder (0.8×)</td><td>Behind the far baseline, x ≈ 2.6</td></tr>
+    <tr><td>4</td><td>Game analysis</td><td>Screen with shot map (0.85×)</td><td>Far-left corner of the court</td></tr>
+    <tr><td>5</td><td>For clubs</td><td>Club sign</td><td>Front right of court</td></tr>
+    <tr><td>6</td><td>Shop</td><td>Rack, board and edge-guard paddle</td><td>Front right, beyond the sign</td></tr>
+    <tr><td>7</td><td>Join</td><td>None</td><td>High overview of the whole court</td></tr>
+  </table></div>
+
+  <h3>Prop recipe</h3>
+  <ul class="note" style="padding-left:1.1em">
+    <li>A <code>THREE.Group</code> placed on the ground plane (y = 0), no taller than the PBAR bars (about 4 units).</li>
+    <li>A dark plinth (<code>#131c40</code>) or legs in <code>#1b2347</code>; a bright face using canvas textures (<code>drawn()</code>), one Ball accent per prop.</li>
+    <li>A <b>glow ring</b> on the floor (<code>glowRing(group, radius)</code>) says “tap me”. Register every pickable mesh with <code>clickable(mesh, stopIndex, url, group)</code>.</li>
+    <li>Screens and boards are 16:9 or 2:1, with a 6 to 10px Ball border in canvas pixels and text set in the display font.</li>
+    <li>Leave a gap of at least one prop-width between neighbouring props so each one reads clearly from the home view.</li>
+  </ul>
+
+  <h3>Camera</h3>
+  <ul class="note" style="padding-left:1.1em">
+    <li>Poses live in <code>STOPS</code> as <code>{ p: position, l: look-at }</code>. The scene is slid sideways (desktop, 16% of width) or up (phones, 20% of height) so the prop sits beside the text panel, not behind it. <code>SHIFT[]</code> holds the per-stop strength.</li>
+    <li>Frame the prop at about 40% of the visible area; check it with the panel open and collapsed, on a 1280×760 screen and a 390×780 phone.</li>
+    <li>The “Back to the court” pill sits at the top right (top 78px on desktop, 112px at 900px and below). Keep props clear of it.</li>
+  </ul>
+
+  <h3>Adding a new stop</h3>
+  <pre>1. HTML: add a &lt;section class="stop" id="name"&gt; with one .panel, in order
+2. Header nav + side rail: add &lt;a data-i="N"&gt; and bump the data-i of every later link
+3. JS: insert a pose into STOPS, add an entry to SHIFT (same length as STOPS)
+4. Build the prop; register it with clickable(mesh, N, url, group) + glowRing()
+5. Renumber later references: the clubs theme check (atClubs), clickable() stop numbers,
+   eyebrow numbers (&lt;span&gt;0N&lt;/span&gt;)
+6. Test: nav click, tapping the prop, Back pill, Esc, both screen sizes, panel collapsed</pre>
+</section>
+
+<!-- ============ ACCESS ============ -->
+<section class="sec" id="a11y">
+  <h2>Accessibility</h2>
+  <ul class="note" style="padding-left:1.1em;font-size:.95rem">
+    <li>Everything reachable in the 3D scene is also reachable by the nav, side rail, arrow keys (← →), and Esc to go home. A new prop must have a nav link.</li>
+    <li>Visible focus: 2px Ball ring with a 3px offset on all links, buttons and fields.</li>
+    <li>Text contrast stays at 7:1 or better on Ink (see Color). Ball text and Ball buttons only on dark.</li>
+    <li>Primary and ghost buttons are about 45px tall; the small header button and club swatches (42px) are a little under the 44px guideline, so keep generous gaps around them.</li>
+    <li><code>prefers-reduced-motion</code> removes smooth scrolling, idle sway, parallax and eases camera moves to near-instant.</li>
+    <li>Rail dots and icon-only links carry <code>aria-label</code>s; the active stop gets <code>aria-current</code>. The decorative logo SVG is <code>aria-hidden</code> next to the visible wordmark.</li>
+    <li>The page falls back gracefully without WebGL: the canvas is hidden and the panels remain readable.</li>
+  </ul>
+</section>
+
+<!-- ============ TOKENS ============ -->
+<section class="sec" id="tokens">
+  <h2>Copy-paste tokens</h2>
+  <pre>:root{
+  --ink:#0a0f1f; --ink2:#121a33; --paper:#f4f7ff; --mute:#a3afd0;
+  --ball:#d9ff43; --teal:#5eead4; --steel:#8fa3c2;
+  --glass:rgba(10,15,34,.66); --line:rgba(255,255,255,.14);
+  --display:'Antonio','Instrument Sans',system-ui,sans-serif;
+  --body:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --r-pill:999px; --r-panel:26px; --r-card:22px; --r-field:14px;
+}
+body{background:radial-gradient(120% 90% at 70% 0%,#17224a 0%,var(--ink) 60%) fixed;color:var(--paper)}
+/* three.js */
+const COLORS = { ball:0xd9ff43, steel:0x8fa3c2, teal:0x5eead4, court:0x1f56b8, kitchen:0x17458f,
+                 apron:0x14503c, plinth:0x131c40, metal:0x1b2347, edge:0x0c1330, ground:0x0b1226 };</pre>
+</section>
+
+<!-- ============ OPEN ITEMS ============ -->
+<section class="sec" id="todo">
+  <h2>Open <em>items</em></h2>
+  <ul class="note" style="padding-left:1.1em;font-size:.95rem">
+    <li><b>Contact email</b> on every “coming soon” and demo button is the placeholder <code>hello@paddletap.cc</code>. Update <code>CONFIG.contactEmail</code>.</li>
+    <li><b>Light theme</b> doesn't exist. Everything here assumes the dark background; the apps (Dink Daily, Scramble) may have their own palettes that should be reconciled with this one.</li>
+    <li><b>Club slugs:</b> reserved words, duplicates, and the 20-character cap still need a rule before white-label launches.</li>
+  </ul>
+</section>
+
+</main>
+<footer class="sg"><div class="wrap">paddletap style guide v1 · Matches <code>index.html</code> as of the Shop stop and its single-teal palette. Update both together.</div></footer>
+</body>
+</html>
