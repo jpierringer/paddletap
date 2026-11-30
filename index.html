@@ -50,16 +50,20 @@
   =====================================================================
 -->
 
+<link rel="preload" href="fonts/antonio-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/antonio-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
+@font-face{font-family:'Antonio';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/antonio-500.woff2) format('woff2')}
+@font-face{font-family:'Antonio';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/antonio-700.woff2) format('woff2')}
 :root{
   --ink:#0a0f1f; --ink2:#121a33; --paper:#f4f7ff; --mute:#a3afd0;
   --ball:#d9ff43; --steel:#8fa3c2; --teal:#5eead4;
   --glass:rgba(10,15,34,.66); --line:rgba(255,255,255,.14);
-  --display:'Bricolage Grotesque','Instrument Sans',system-ui,sans-serif;
+  --display:'Antonio','Instrument Sans',system-ui,sans-serif;
   --body:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
 *{box-sizing:border-box}
@@ -81,10 +85,10 @@ a{color:inherit}
   pointer-events:none;
 }
 .top>*{pointer-events:auto}
-.logo{display:flex;align-items:center;gap:9px;text-decoration:none;font:800 1.25rem/1 var(--display);letter-spacing:-.02em;margin-right:auto}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;font:500 1.55rem/1 var(--display);letter-spacing:.07em;margin-right:auto}
 .logo svg{width:34px;height:34px;flex:none;overflow:visible}
-.logo b{color:var(--ball);font-weight:800}
-.logo i{font-style:normal;color:var(--mute);font-weight:600}
+.logo b{color:var(--ball);font-weight:500}
+.logo i{font-style:normal;color:var(--paper);font-weight:500}
 .links{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .links a{padding:.5em .95em;border-radius:999px;text-decoration:none;font-weight:600;font-size:.9rem;color:var(--steel);transition:.2s}
 .links a:hover{color:var(--paper)}
@@ -143,9 +147,9 @@ a{color:inherit}
 .js .stop.on .panel{opacity:1;transform:none}
 .eyebrow{margin:0 0 12px;font:700 .72rem/1 var(--body);letter-spacing:.17em;text-transform:uppercase;color:var(--ball)}
 .eyebrow span{color:var(--mute);margin-right:.7em}
-h1,h2{font-family:var(--display);font-weight:800;letter-spacing:-.035em;line-height:.98;margin:0 0 14px}
-h1{font-size:clamp(2.7rem,7.2vw,4.9rem)}
-h2{font-size:clamp(2.1rem,5vw,3.3rem)}
+h1,h2{font-family:var(--display);font-weight:700;letter-spacing:.01em;line-height:1;margin:0 0 14px}
+h1{font-size:clamp(2.9rem,6.3vw,4.5rem)}
+h2{font-size:clamp(2.4rem,5vw,3.4rem)}
 h1 em,h2 em{font-style:normal;color:var(--ball)}
 .panel p{margin:0 0 14px;color:#d3dbf3;font-size:1.03rem}
 .panel p strong{color:var(--paper)}
@@ -178,7 +182,7 @@ h1 em,h2 em{font-style:normal;color:var(--ball)}
 .doors{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 20px;text-align:left}
 .door{display:block;text-decoration:none;padding:16px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.05);transition:.2s}
 .door:hover{background:rgba(217,255,67,.12);border-color:var(--ball);transform:translateY(-3px)}
-.door b{display:block;font:800 1.15rem var(--display);letter-spacing:-.02em;margin-bottom:2px}
+.door b{display:block;font:700 1.35rem var(--display);letter-spacing:.02em;margin-bottom:2px}
 .door small{display:block;color:var(--mute);font-size:.85rem;line-height:1.35}
 .door .go{display:block;margin-top:10px;font-weight:700;font-size:.85rem;color:var(--ball)}
 .foot{margin:0!important;font-size:.8rem!important;color:var(--mute)!important}
@@ -188,8 +192,8 @@ h1 em,h2 em{font-style:normal;color:var(--ball)}
 @media (max-width:760px){
   .stop{align-items:flex-end;padding:120px 12px 14px}
   .panel{max-width:none;border-radius:22px;padding:18px 18px 16px}
-  h1{font-size:clamp(2.2rem,11vw,3rem)}
-  h2{font-size:clamp(1.8rem,8.4vw,2.4rem)}
+  h1{font-size:clamp(2.6rem,12.5vw,3.5rem)}
+  h2{font-size:clamp(2.1rem,9.6vw,2.8rem)}
   .panel p{font-size:.95rem;margin-bottom:10px}
   .chips{margin:2px 0 14px}
   .btn{padding:.8em 1.1em;font-size:.93rem}
@@ -239,7 +243,9 @@ h1 em,h2 em{font-style:normal;color:var(--ball)}
 
 <header class="top">
   <a class="logo" href="#home" data-i="0" aria-label="paddletap home">
-    <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#d9ff43" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><defs><clipPath id="hc"><path d="M-2.2 -9 V2.1 C-2.2 3.5 -2.75 4.3 -2.75 5.9 Q-2.75 7.9 -1.75 7.9 H1.75 Q2.75 7.9 2.75 5.9 C2.75 4.3 2.2 3.5 2.2 2.1 V-9 Z"/></clipPath></defs><g transform="translate(16.65 51) rotate(18)"><path fill="#d9ff43" stroke="none" d="M-1.4 -5.4 L-2.8 -8.5 L-7.1 -12.4 Q-8 -13.4 -8 -14.6 V-23 Q-8 -28 -3 -28 H3 Q8 -28 8 -23 V-14.6 Q8 -13.4 7.1 -12.4 L2.8 -8.5 L1.4 -5.4 Z"/><path fill="#d9ff43" stroke="none" d="M-2.8 -8.5 Q-1.4 -7.4 -1.4 -5.4 V2.1 C-1.4 3.5 -1.95 4.3 -1.95 5.9 Q-1.95 7.1 -0.95 7.1 H0.95 Q1.95 7.1 1.95 5.9 C1.95 4.3 1.4 3.5 1.4 2.1 V-5.4 Q1.4 -7.4 2.8 -8.5 Z"/><path d="M-1.4 -5.4 V2.1 C-1.4 3.5 -1.95 4.3 -1.95 5.9 Q-1.95 7.1 -0.95 7.1 H0.95 Q1.95 7.1 1.95 5.9 C1.95 4.3 1.4 3.5 1.4 2.1 V-5.4 Q1.4 -7.4 2.8 -8.5 L7.1 -12.4 Q8 -13.4 8 -14.6 V-23 Q8 -28 3 -28 H-3 Q-8 -28 -8 -23 V-14.6 Q-8 -13.4 -7.1 -12.4 L-2.8 -8.5 Q-1.4 -7.4 -1.4 -5.4 Z"/><path fill="#8fa3c2" stroke="#8fa3c2" stroke-linecap="butt" d="M-1.4 -5.4 V2.1 C-1.4 3.5 -1.95 4.3 -1.95 5.9 Q-1.95 7.1 -0.95 7.1 H0.95 Q1.95 7.1 1.95 5.9 C1.95 4.3 1.4 3.5 1.4 2.1 V-5.4"/><path stroke="#d9ff43" stroke-linecap="butt" clip-path="url(#hc)" d="M-2.60 -4.20 L2.60 -6.20 M-2.60 -1.40 L2.60 -3.40 M-2.60 1.40 L2.60 -0.60 M-2.90 4.20 L2.61 2.20 M-3.15 6.60 L2.96 4.60" stroke-width="0.75"/></g><g transform="translate(47.35 51) rotate(-18)"><path fill="#d9ff43" stroke="none" d="M-1.4 -5.4 L-2.8 -8.5 L-7.1 -12.4 Q-8 -13.4 -8 -14.6 V-23 Q-8 -28 -3 -28 H3 Q8 -28 8 -23 V-14.6 Q8 -13.4 7.1 -12.4 L2.8 -8.5 L1.4 -5.4 Z"/><path fill="#d9ff43" stroke="none" d="M-2.8 -8.5 Q-1.4 -7.4 -1.4 -5.4 V2.1 C-1.4 3.5 -1.95 4.3 -1.95 5.9 Q-1.95 7.1 -0.95 7.1 H0.95 Q1.95 7.1 1.95 5.9 C1.95 4.3 1.4 3.5 1.4 2.1 V-5.4 Q1.4 -7.4 2.8 -8.5 Z"/><path d="M-1.4 -5.4 V2.1 C-1.4 3.5 -1.95 4.3 -1.95 5.9 Q-1.95 7.1 -0.95 7.1 H0.95 Q1.95 7.1 1.95 5.9 C1.95 4.3 1.4 3.5 1.4 2.1 V-5.4 Q1.4 -7.4 2.8 -8.5 L7.1 -12.4 Q8 -13.4 8 -14.6 V-23 Q8 -28 3 -28 H-3 Q-8 -28 -8 -23 V-14.6 Q-8 -13.4 -7.1 -12.4 L-2.8 -8.5 Q-1.4 -7.4 -1.4 -5.4 Z"/><path fill="#8fa3c2" stroke="#8fa3c2" stroke-linecap="butt" d="M-1.4 -5.4 V2.1 C-1.4 3.5 -1.95 4.3 -1.95 5.9 Q-1.95 7.1 -0.95 7.1 H0.95 Q1.95 7.1 1.95 5.9 C1.95 4.3 1.4 3.5 1.4 2.1 V-5.4"/><path stroke="#d9ff43" stroke-linecap="butt" clip-path="url(#hc)" d="M-2.60 -4.20 L2.60 -6.20 M-2.60 -1.40 L2.60 -3.40 M-2.60 1.40 L2.60 -0.60 M-2.90 4.20 L2.61 2.20 M-3.15 6.60 L2.96 4.60" stroke-width="0.75"/></g><path d="M32 20.5 V16.5 M26.5 21.4 L24.1 18.2 M37.5 21.4 L39.9 18.2" stroke-width="1.20" opacity=".55"/></svg>
+    <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#d9ff43" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <defs><clipPath id="hc-hdr"><path d="M-2.2 -9 V2.1 C-2.2 3.5 -2.75 4.3 -2.75 5.9 Q-2.75 7.9 -1.75 7.9 H1.75 Q2.75 7.9 2.75 5.9 C2.75 4.3 2.2 3.5 2.2 2.1 V-9 Z"/></clipPath><clipPath id="hu-hdr-L"><rect x="-12" y="-32" width="24" height="26.6"/></clipPath><mask id="tm-hdr-L" maskUnits="userSpaceOnUse" x="-6" y="-8" width="12" height="18"><rect x="-6" y="-8" width="12" height="18" fill="#fff" stroke="none"/><path d="M-2.60 -4.20 L2.60 -6.20 M-2.60 -1.40 L2.60 -3.40 M-2.60 1.40 L2.60 -0.60 M-2.90 4.20 L2.61 2.20 M-3.15 6.60 L2.96 4.60" fill="none" stroke="#000" stroke-width="0.5" stroke-linecap="butt"/></mask><clipPath id="hu-hdr-R"><rect x="-12" y="-32" width="24" height="26.6"/></clipPath><mask id="tm-hdr-R" maskUnits="userSpaceOnUse" x="-6" y="-8" width="12" height="18"><rect x="-6" y="-8" width="12" height="18" fill="#fff" stroke="none"/><path d="M-2.60 -4.20 L2.60 -6.20 M-2.60 -1.40 L2.60 -3.40 M-2.60 1.40 L2.60 -0.60 M-2.90 4.20 L2.61 2.20 M-3.15 6.60 L2.96 4.60" fill="none" stroke="#000" stroke-width="0.5" stroke-linecap="butt"/></mask></defs><g transform="translate(16.65 51) rotate(18)"><path fill="#d9ff43" stroke="none" d="M-1.4 -5.4 L-2.8 -8.5 L-7.1 -12.4 Q-8 -13.4 -8 -14.6 V-23 Q-8 -28 -3 -28 H3 Q8 -28 8 -23 V-14.6 Q8 -13.4 7.1 -12.4 L2.8 -8.5 L1.4 -5.4 Z"/><g clip-path="url(#hu-hdr-L)"><path fill="#d9ff43" stroke="none" d="M-2.8 -8.5 Q-1.4 -7.4 -1.4 -5.4 V2.1 C-1.4 3.5 -1.95 4.3 -1.95 5.9 Q-1.95 7.1 -0.95 7.1 H0.95 Q1.95 7.1 1.95 5.9 C1.95 4.3 1.4 3.5 1.4 2.1 V-5.4 Q1.4 -7.4 2.8 -8.5 Z"/><path d="M-1.4 -5.4 V2.1 C-1.4 3.5 -1.95 4.3 -1.95 5.9 Q-1.95 7.1 -0.95 7.1 H0.95 Q1.95 7.1 1.95 5.9 C1.95 4.3 1.4 3.5 1.4 2.1 V-5.4 Q1.4 -7.4 2.8 -8.5 L7.1 -12.4 Q8 -13.4 8 -14.6 V-23 Q8 -28 3 -28 H-3 Q-8 -28 -8 -23 V-14.6 Q-8 -13.4 -7.1 -12.4 L-2.8 -8.5 Q-1.4 -7.4 -1.4 -5.4 Z"/></g><path mask="url(#tm-hdr-L)" fill="#d9ff43" stroke="#d9ff43" d="M-1.4 -5.4 V2.1 C-1.4 3.5 -1.95 4.3 -1.95 5.9 Q-1.95 7.1 -0.95 7.1 H0.95 Q1.95 7.1 1.95 5.9 C1.95 4.3 1.4 3.5 1.4 2.1 V-5.4"/></g><g transform="translate(47.35 51) rotate(-18)"><path fill="#d9ff43" stroke="none" d="M-1.4 -5.4 L-2.8 -8.5 L-7.1 -12.4 Q-8 -13.4 -8 -14.6 V-23 Q-8 -28 -3 -28 H3 Q8 -28 8 -23 V-14.6 Q8 -13.4 7.1 -12.4 L2.8 -8.5 L1.4 -5.4 Z"/><g clip-path="url(#hu-hdr-R)"><path fill="#d9ff43" stroke="none" d="M-2.8 -8.5 Q-1.4 -7.4 -1.4 -5.4 V2.1 C-1.4 3.5 -1.95 4.3 -1.95 5.9 Q-1.95 7.1 -0.95 7.1 H0.95 Q1.95 7.1 1.95 5.9 C1.95 4.3 1.4 3.5 1.4 2.1 V-5.4 Q1.4 -7.4 2.8 -8.5 Z"/><path d="M-1.4 -5.4 V2.1 C-1.4 3.5 -1.95 4.3 -1.95 5.9 Q-1.95 7.1 -0.95 7.1 H0.95 Q1.95 7.1 1.95 5.9 C1.95 4.3 1.4 3.5 1.4 2.1 V-5.4 Q1.4 -7.4 2.8 -8.5 L7.1 -12.4 Q8 -13.4 8 -14.6 V-23 Q8 -28 3 -28 H-3 Q-8 -28 -8 -23 V-14.6 Q-8 -13.4 -7.1 -12.4 L-2.8 -8.5 Q-1.4 -7.4 -1.4 -5.4 Z"/></g><path mask="url(#tm-hdr-R)" fill="#d9ff43" stroke="#d9ff43" d="M-1.4 -5.4 V2.1 C-1.4 3.5 -1.95 4.3 -1.95 5.9 Q-1.95 7.1 -0.95 7.1 H0.95 Q1.95 7.1 1.95 5.9 C1.95 4.3 1.4 3.5 1.4 2.1 V-5.4"/></g><path d="M32 20.5 V16.5 M26.5 21.4 L24.1 18.2 M37.5 21.4 L39.9 18.2" stroke-width="0.90" opacity=".55"/>
+</svg>
     <span>paddle<b>tap</b><i>.cc</i></span>
   </a>
   <nav class="links" aria-label="Sections">
@@ -568,7 +574,7 @@ const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 120);
 /* ---------------- helpers ---------------- */
 const cv = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 const tex = c => { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
-const FONT = '"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif';
+const FONT = '"Antonio","Instrument Sans",system-ui,sans-serif';
 function rr(g, x, y, w, h, r) {
   g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
   g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
@@ -1032,7 +1038,7 @@ canvas.addEventListener('pointerup', e => {
 const target = { play: col(T.classic.play), kitchen: col(T.classic.kitchen), outer: col(T.classic.outer), accent: col(T.classic.accent) };
 function applyTheme(key) { const th = T[key]; for (const k in target) target[k].set(th[k]); }
 document.addEventListener('pt-club', () => signTex.redraw());
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => redraws.forEach(r => r()));
+if (document.fonts && document.fonts.load) Promise.all(['500 20px Antonio','700 20px Antonio'].map(f => document.fonts.load(f))).catch(() => {}).then(() => document.fonts.ready).then(() => redraws.forEach(r => r()));
 
 /* ---------------- main loop ---------------- */
 const clock = new THREE.Clock();
